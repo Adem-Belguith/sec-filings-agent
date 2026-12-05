@@ -40,3 +40,22 @@ Some questions need a definition the raw data does not give. The gold answers us
 - SEC's `fy` label does not always match the company's own fiscal-year name. NVIDIA's year ended January 2025 is labelled `fy = 2024`; Advance Auto Parts' calendar 2025 report is labelled `fy = 2026`.
 - Flagstar Financial appears under three names (New York Community Bancorp, Flagstar Financial, Flagstar Bank) with one CIK.
 - ADM's 10-K/A for 2023 changed segment figures but not total revenue. The original 10-K is not flagged `prevrpt = 1`, although it was amended; New York Community Bancorp's is.
+
+## New test questions (N01–N11)
+
+Written after the business tools were frozen (git tag `tools-frozen-v1`), so they played no part in building them. Each gold value comes from an independent query in `src/questions.py`, not from the tools' code, and was compared with the figure the company reported.
+
+| Question | Company and figure | Gold | Reported |
+|---|---|---|---|
+| N01 | Microsoft total liabilities, 30 June 2025 | 275.524 B | 275.5 B |
+| N02 | Costco total revenue, fiscal 2025 | 275.235 B | 275.2 B |
+| N03 | Microsoft revenue, April–June 2025 (fiscal Q4) | 76.441 B | 76.4 B |
+| N04 | Visa net income, fiscal 2025 | 20.058 B | 20.1 B |
+| N05 | Amazon revenue, first half 2025 | 323.369 B | 155.7 B + 167.7 B |
+| N06 | Revenue above 300 B in 2025 (December year end) | Alphabet 402.8, Amazon 716.9, Berkshire 371.4, Exxon 332.2, UnitedHealth 447.6 | same |
+| N07 | Highest net margin 2025: Mastercard | 14.968 / 32.791 = 45.6 % | 15.0 B / 32.8 B |
+| N08 | Pfizer revenue change 2024 → 2025 | 63.627 → 62.579 B, −1.65 % | 63.6 B → 62.6 B |
+| N09 | Nike revenue, fiscal 2024 and fiscal 2025 | 51.362 B / 46.309 B | 51.4 B / 46.3 B |
+| N11 | Apple Greater China revenue, fiscal 2025 | 64.377 B | 64.4 B |
+
+N10 (Tesla's 2027 revenue) is a forecast: unanswerable from filings.

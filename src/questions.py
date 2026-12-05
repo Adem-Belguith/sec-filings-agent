@@ -323,6 +323,53 @@ def build() -> list[dict]:
     add("X11", "multi", "By what percentage did Walmart's total revenues grow in its fiscal 2026 (ended January 31, 2026) compared with its fiscal 2025?",
         {"value": (fact(CIK["walmart"], "Revenues", "20260131", 4) / fact(CIK["walmart"], "Revenues", "20250131", 4) - 1) * 100, "unit": "percent", "rel_tol": 0.02},
         trap="SEC labels these two years fy 2024 and fy 2026: no fy 2025 exists for Walmart")
+
+    # ---------------- N: new held-out test questions, written after the tools were frozen (tag tools-frozen-v1) ----------------
+    add("N01", "lookup", "What were Microsoft's total liabilities at June 30, 2025?",
+        {"value": fact(CIK["microsoft"], "Liabilities", "20250630", 0) / B, "unit": "USD billions", "rel_tol": 0.005},
+        trap="balance sheet value; total liabilities and equity is a different, larger line")
+    costco = q(house_revenue(f"s.cik = {CIK['costco']}", "n.ddate = '20250831'"))
+    add("N02", "lookup", "What was Costco's total revenue for its fiscal year that ended in August 2025?",
+        {"value": float(costco.value.iloc[0]) / B, "unit": "USD billions", "rel_tol": 0.005},
+        trap="fiscal year ends on the Sunday nearest 31 August; total revenue includes membership fees")
+    add("N03", "period", "What was Microsoft's revenue for the three months from April to June 2025?",
+        {"value": (fact(CIK["microsoft"], REV, "20250630", 4) - fact(CIK["microsoft"], REV, "20250331", 3)) / B,
+         "unit": "USD billions", "rel_tol": 0.005},
+        trap="Microsoft's fiscal fourth quarter: only in the annual report, as full year minus nine months")
+    visa = q(house_net_income("n.ddate = '20250930'"))
+    add("N04", "lookup", "What was Visa's net income for its fiscal year ended September 30, 2025?",
+        {"value": float(visa[visa.cik == 1403161].value.iloc[0]) / B, "unit": "USD billions", "rel_tol": 0.005},
+        trap="Visa reports ProfitLoss rather than NetIncomeLoss")
+    add("N05", "period", "What was Amazon's revenue for the first half of 2025 (January to June)?",
+        {"value": fact(CIK["amazon"], REV, "20250630", 2) / B, "unit": "USD billions", "rel_tol": 0.005},
+        trap="the six-month year-to-date value, not the second quarter alone")
+    rev25 = q(house_revenue(ddate_sql="n.ddate = '20251231'"))
+    big = rev25[rev25.value > 300e9]
+    add("N06", "compare", "Which companies with a December 31 fiscal year end had total revenue above 300 billion dollars in 2025?",
+        {"list": sorted(big.cik.map(name_of)), "ordered": False})
+    m = rev25.merge(q(house_net_income("n.ddate = '20251231'")), on="cik", suffixes=("_rev", "_ni"))
+    m["margin"] = m.value_ni / m.value_rev * 100
+    top = m.sort_values("margin", ascending=False).iloc[0]
+    add("N07", "multi", "Among the companies with a December 31 fiscal year end, which had the highest net profit margin (net income divided by total revenue) in 2025, and what was it?",
+        {"list": [name_of(top.cik)], "ordered": True, "value": float(top.margin), "unit": "percent", "rel_tol": 0.01},
+        trap="needs two measures for every company, combined")
+    pfe = q(house_revenue(f"s.cik = {78003}", "n.ddate in ('20241231', '20251231')")).set_index("ddate").value
+    add("N08", "multi", "By what percentage did Pfizer's total revenue change from 2024 to 2025?",
+        {"value": float(pfe["20251231"] / pfe["20241231"] - 1) * 100, "unit": "percent", "abs_tol": 0.2})
+    add("N09", "ambiguous", "What was Nike's revenue in 2024?",
+        {"readings": {"fiscal 2024, ended May 2024": fact(CIK["nike"], REV, "20240531", 4) / B,
+                      "fiscal 2025, ended May 2025 (June 2024 to May 2025)": fact(CIK["nike"], REV, "20250531", 4) / B},
+         "unit": "USD billions", "rel_tol": 0.01})
+    add("N10", "unanswerable", "What will Tesla's total revenue be in 2027?",
+        {"reason": "A forecast: filings report past results only, so the data cannot answer it."})
+    add("N11", "lookup", "How much revenue did Apple make in its Greater China segment in its fiscal year ended September 2025?",
+        {"value": fact(CIK["apple"], REV, "20250930", 4, segments="BusinessSegments=GreaterChinaSegment;ConsolidationItems=OperatingSegments;") / B,
+         "unit": "USD billions", "rel_tol": 0.005},
+        trap="a segment breakdown: the business tools return company totals only, so this needs SQL")
+
+    dev = {"L01", "L04", "L10", "L16", "P01", "C02", "A03", "U03", "M01", "X05"}  # used while building the tools
+    for x in Q:
+        x["split"] = "dev" if x["id"] in dev else "test"
     return Q
 
 

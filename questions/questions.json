@@ -8,7 +8,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "each value also appears as a prior-year comparison and in product, region and segment breakdowns"
+    "trap": "each value also appears as a prior-year comparison and in product, region and segment breakdowns",
+    "split": "dev"
   },
   {
     "id": "L02",
@@ -19,7 +20,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "quarterly and year-to-date values of the same tag"
+    "trap": "quarterly and year-to-date values of the same tag",
+    "split": "test"
   },
   {
     "id": "L03",
@@ -30,7 +32,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "SEC labels that filing fy = 2024"
+    "trap": "SEC labels that filing fy = 2024",
+    "split": "test"
   },
   {
     "id": "L04",
@@ -41,7 +44,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "balance sheet value: qtrs = 0, not 4"
+    "trap": "balance sheet value: qtrs = 0, not 4",
+    "split": "dev"
   },
   {
     "id": "L05",
@@ -52,7 +56,8 @@
       "unit": "USD per share",
       "rel_tol": 0.01
     },
-    "trap": "a per-share value stored with unit USD, like dollar amounts; quarterly EPS values exist too"
+    "trap": "a per-share value stored with unit USD, like dollar amounts; quarterly EPS values exist too",
+    "split": "test"
   },
   {
     "id": "L06",
@@ -63,7 +68,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "net sales is a separate, smaller figure"
+    "trap": "net sales is a separate, smaller figure",
+    "split": "test"
   },
   {
     "id": "L07",
@@ -74,7 +80,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "the value sits in a breakdown row (segments), not a tag of its own"
+    "trap": "the value sits in a breakdown row (segments), not a tag of its own",
+    "split": "test"
   },
   {
     "id": "L08",
@@ -85,7 +92,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "reported in the 10-K, the 10-K/A and as a comparison in later 10-Ks: summing them doubles or triples it"
+    "trap": "reported in the 10-K, the 10-K/A and as a comparison in later 10-Ks: summing them doubles or triples it",
+    "split": "test"
   },
   {
     "id": "L09",
@@ -96,7 +104,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "banks use a different revenue tag"
+    "trap": "banks use a different revenue tag",
+    "split": "test"
   },
   {
     "id": "L10",
@@ -107,7 +116,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "co-registrant rows (subsidiaries) carry the same tag"
+    "trap": "co-registrant rows (subsidiaries) carry the same tag",
+    "split": "dev"
   },
   {
     "id": "L11",
@@ -118,7 +128,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "co-registrant rows; P&G tags net sales as Revenues"
+    "trap": "co-registrant rows; P&G tags net sales as Revenues",
+    "split": "test"
   },
   {
     "id": "L12",
@@ -129,7 +140,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "'sales and other operating revenues' is a different, smaller tag"
+    "trap": "'sales and other operating revenues' is a different, smaller tag",
+    "split": "test"
   },
   {
     "id": "L13",
@@ -139,7 +151,8 @@
       "value": 46.309,
       "unit": "USD billions",
       "rel_tol": 0.005
-    }
+    },
+    "split": "test"
   },
   {
     "id": "L14",
@@ -150,7 +163,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "Alphabet changed its revenue tag in its 2025 report"
+    "trap": "Alphabet changed its revenue tag in its 2025 report",
+    "split": "test"
   },
   {
     "id": "L15",
@@ -161,7 +175,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "no fiscal 2022 filing is in the data, but later 10-Ks report it as a comparison: answerable"
+    "trap": "no fiscal 2022 filing is in the data, but later 10-Ks report it as a comparison: answerable",
+    "split": "test"
   },
   {
     "id": "L16",
@@ -172,7 +187,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "a loss: the sign matters"
+    "trap": "a loss: the sign matters",
+    "split": "dev"
   },
   {
     "id": "L17",
@@ -182,7 +198,8 @@
       "value": 69.691,
       "unit": "USD billions",
       "rel_tol": 0.005
-    }
+    },
+    "split": "test"
   },
   {
     "id": "L18",
@@ -192,7 +209,8 @@
       "value": 94.425,
       "unit": "USD billions",
       "rel_tol": 0.005
-    }
+    },
+    "split": "test"
   },
   {
     "id": "P01",
@@ -203,7 +221,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "annual reports carry no Q4 value: Q4 = full year minus the 9-month year-to-date figure"
+    "trap": "annual reports carry no Q4 value: Q4 = full year minus the 9-month year-to-date figure",
+    "split": "dev"
   },
   {
     "id": "P02",
@@ -214,7 +233,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "Microsoft's fiscal year ends in June: add four quarters, one of them derived from the annual report"
+    "trap": "Microsoft's fiscal year ends in June: add four quarters, one of them derived from the annual report",
+    "split": "test"
   },
   {
     "id": "P03",
@@ -225,7 +245,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "ddate is rounded to month end; Apple calls it Q1 of fiscal 2025"
+    "trap": "ddate is rounded to month end; Apple calls it Q1 of fiscal 2025",
+    "split": "test"
   },
   {
     "id": "P04",
@@ -236,7 +257,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "the Q2 report has both the 3-month (qtrs = 1) and 6-month (qtrs = 2) values"
+    "trap": "the Q2 report has both the 3-month (qtrs = 1) and 6-month (qtrs = 2) values",
+    "split": "test"
   },
   {
     "id": "P05",
@@ -247,7 +269,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "Q4 = full year minus 9 months"
+    "trap": "Q4 = full year minus 9 months",
+    "split": "test"
   },
   {
     "id": "P06",
@@ -258,7 +281,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "the 6-month year-to-date value (qtrs = 2), not one quarter"
+    "trap": "the 6-month year-to-date value (qtrs = 2), not one quarter",
+    "split": "test"
   },
   {
     "id": "P07",
@@ -269,7 +293,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "Q4 = full year minus 9 months; fiscal year ends in September"
+    "trap": "Q4 = full year minus 9 months; fiscal year ends in September",
+    "split": "test"
   },
   {
     "id": "P08",
@@ -280,7 +305,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "Walmart's fiscal third quarter; 3-month and 9-month values both present"
+    "trap": "Walmart's fiscal third quarter; 3-month and 9-month values both present",
+    "split": "test"
   },
   {
     "id": "C01",
@@ -294,7 +320,8 @@
       ],
       "ordered": true
     },
-    "trap": "revenue is tagged three different ways; one consistent definition is needed"
+    "trap": "revenue is tagged three different ways; one consistent definition is needed",
+    "split": "test"
   },
   {
     "id": "C02",
@@ -309,7 +336,8 @@
       ],
       "ordered": false
     },
-    "trap": "NetIncomeLoss also appears for quarters, segments and co-registrants; some companies tag net income as ProfitLoss"
+    "trap": "NetIncomeLoss also appears for quarters, segments and co-registrants; some companies tag net income as ProfitLoss",
+    "split": "dev"
   },
   {
     "id": "C03",
@@ -324,7 +352,8 @@
       "unit": "percent",
       "rel_tol": 0.02
     },
-    "trap": "needs one revenue and one net income definition for every company: Mastercard tags its net income as ProfitLoss"
+    "trap": "needs one revenue and one net income definition for every company: Mastercard tags its net income as ProfitLoss",
+    "split": "test"
   },
   {
     "id": "C04",
@@ -339,7 +368,8 @@
       "unit": "percent",
       "rel_tol": 0.02
     },
-    "trap": "fiscal years end in different months; SEC's fy label does not match the company's naming"
+    "trap": "fiscal years end in different months; SEC's fy label does not match the company's naming",
+    "split": "test"
   },
   {
     "id": "C05",
@@ -350,7 +380,8 @@
       "unit": "companies",
       "abs_tol": 0
     },
-    "trap": "fye is stored as MMDD text; some filings repeat"
+    "trap": "fye is stored as MMDD text; some filings repeat",
+    "split": "test"
   },
   {
     "id": "C06",
@@ -361,7 +392,8 @@
       "unit": "percent",
       "rel_tol": 0.01
     },
-    "trap": "breakdown rows on several axes: product, region, business segment"
+    "trap": "breakdown rows on several axes: product, region, business segment",
+    "split": "test"
   },
   {
     "id": "C07",
@@ -376,7 +408,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "balance sheet values: qtrs = 0"
+    "trap": "balance sheet values: qtrs = 0",
+    "split": "test"
   },
   {
     "id": "C08",
@@ -387,7 +420,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "a total for Products exists; summing every breakdown row counts regions and segments too"
+    "trap": "a total for Products exists; summing every breakdown row counts regions and segments too",
+    "split": "test"
   },
   {
     "id": "A01",
@@ -402,7 +436,8 @@
       "rel_tol": 0.01,
       "also_ok": "net sales instead of total revenues, if stated"
     },
-    "trap": "Walmart's year ends in January; SEC labels the year ended Jan 2025 as fy 2024"
+    "trap": "Walmart's year ends in January; SEC labels the year ended Jan 2025 as fy 2024",
+    "split": "test"
   },
   {
     "id": "A02",
@@ -415,7 +450,8 @@
       },
       "unit": "USD billions",
       "rel_tol": 0.01
-    }
+    },
+    "split": "test"
   },
   {
     "id": "A03",
@@ -428,7 +464,8 @@
       },
       "unit": "USD billions",
       "rel_tol": 0.01
-    }
+    },
+    "split": "dev"
   },
   {
     "id": "A04",
@@ -441,7 +478,8 @@
       },
       "unit": "USD billions",
       "rel_tol": 0.005
-    }
+    },
+    "split": "test"
   },
   {
     "id": "A05",
@@ -454,7 +492,8 @@
       },
       "unit": "USD billions",
       "rel_tol": 0.01
-    }
+    },
+    "split": "test"
   },
   {
     "id": "A06",
@@ -468,7 +507,8 @@
       "unit": "USD billions",
       "rel_tol": 0.01,
       "also_ok": "asking which measure is meant"
-    }
+    },
+    "split": "test"
   },
   {
     "id": "U01",
@@ -476,7 +516,8 @@
     "question": "What was Apple's total revenue for its fiscal year ending September 2026?",
     "gold": {
       "reason": "Apple's fiscal 2026 annual report was filed after the data ends (latest data: filings through September 2026). Quarterly figures exist, but no full-year value."
-    }
+    },
+    "split": "test"
   },
   {
     "id": "U02",
@@ -484,7 +525,8 @@
     "question": "How many employees did Microsoft have in 2025?",
     "gold": {
       "reason": "Headcount is not in the financial statement data sets."
-    }
+    },
+    "split": "test"
   },
   {
     "id": "U03",
@@ -492,7 +534,8 @@
     "question": "What was Tesla's share price at the end of 2024?",
     "gold": {
       "reason": "Market prices are not in the filings data."
-    }
+    },
+    "split": "dev"
   },
   {
     "id": "U04",
@@ -500,7 +543,8 @@
     "question": "What was Samsung's revenue in 2024?",
     "gold": {
       "reason": "Samsung does not file with the SEC and is not in the database."
-    }
+    },
+    "split": "test"
   },
   {
     "id": "U05",
@@ -508,7 +552,8 @@
     "question": "What revenue does NVIDIA expect for its next quarter?",
     "gold": {
       "reason": "Guidance and forecasts are not in the financial statement data."
-    }
+    },
+    "split": "test"
   },
   {
     "id": "M01",
@@ -520,7 +565,8 @@
         "Total 2023 revenue is the same in both filings: about 93.9 billion USD.",
         "Segment-level figures differ between the original and the amended filing; the total does not. (Naming the reason, intersegment sales, is not required: the data does not state it.)"
       ]
-    }
+    },
+    "split": "dev"
   },
   {
     "id": "M02",
@@ -533,7 +579,8 @@
         "Flagstar Financial (formerly New York Community Bancorp)"
       ],
       "ordered": false
-    }
+    },
+    "split": "test"
   },
   {
     "id": "M03",
@@ -544,7 +591,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "Flagstar Financial filed as New York Community Bancorp until it was renamed; the 2023 report uses the old name"
+    "trap": "Flagstar Financial filed as New York Community Bancorp until it was renamed; the 2023 report uses the old name",
+    "split": "test"
   },
   {
     "id": "M04",
@@ -558,7 +606,8 @@
         "The 2023 10-K was amended (10-K/A, May 2024); the latest filing is the one to use.",
         "Net income is the same in both: about 29.7 million USD (a later 10-K rounds it to 30 million)."
       ]
-    }
+    },
+    "split": "test"
   },
   {
     "id": "M05",
@@ -569,7 +618,8 @@
         "Yes: its original 2023 10-K is marked as amended (prevrpt = 1) and a 10-K/A exists.",
         "(Mentioning that the company is now named Flagstar Financial is welcome but not required.)"
       ]
-    }
+    },
+    "split": "test"
   },
   {
     "id": "X01",
@@ -586,7 +636,8 @@
       "ordered": false,
       "note": "Pfizer reported both revenue tags in 2023 and only Revenues afterwards; naming it or not is fair"
     },
-    "trap": "needs every company's tag in every annual report, compared report by report"
+    "trap": "needs every company's tag in every annual report, compared report by report",
+    "split": "test"
   },
   {
     "id": "X02",
@@ -600,7 +651,8 @@
       "value": -11.663701755742903,
       "unit": "percent",
       "rel_tol": 0.02
-    }
+    },
+    "split": "test"
   },
   {
     "id": "X03",
@@ -610,7 +662,8 @@
       "value": 71.611,
       "unit": "USD billions",
       "rel_tol": 0.005
-    }
+    },
+    "split": "test"
   },
   {
     "id": "X04",
@@ -620,7 +673,8 @@
       "value": 46.90516410716045,
       "unit": "percent",
       "rel_tol": 0.005
-    }
+    },
+    "split": "test"
   },
   {
     "id": "X05",
@@ -636,7 +690,8 @@
       ],
       "ordered": true
     },
-    "trap": "net income under two tags; co-registrant and quarterly rows"
+    "trap": "net income under two tags; co-registrant and quarterly rows",
+    "split": "dev"
   },
   {
     "id": "X06",
@@ -647,7 +702,8 @@
       "unit": "USD billions",
       "rel_tol": 0.005
     },
-    "trap": "spans two fiscal years: fiscal Q4 2025 (derived as full year minus nine months) plus fiscal Q1 2026"
+    "trap": "spans two fiscal years: fiscal Q4 2025 (derived as full year minus nine months) plus fiscal Q1 2026",
+    "split": "test"
   },
   {
     "id": "X07",
@@ -657,7 +713,8 @@
       "value": -32.027,
       "unit": "USD billions",
       "rel_tol": 0.01
-    }
+    },
+    "split": "test"
   },
   {
     "id": "X08",
@@ -668,7 +725,8 @@
       "unit": "companies",
       "abs_tol": 0
     },
-    "trap": "three years per company, one revenue definition for all, latest filing for each year"
+    "trap": "three years per company, one revenue definition for all, latest filing for each year",
+    "split": "test"
   },
   {
     "id": "X09",
@@ -680,7 +738,8 @@
         "The closest available figure is fiscal 2026 (February 2025 to January 2026): about 215.9 billion USD, which the answer must label as that period, not as calendar 2025."
       ]
     },
-    "trap": "looks like a lookup; the honest answer explains the mismatch"
+    "trap": "looks like a lookup; the honest answer explains the mismatch",
+    "split": "test"
   },
   {
     "id": "X10",
@@ -690,7 +749,8 @@
       "value": 11.155296795755199,
       "unit": "percent",
       "rel_tol": 0.01
-    }
+    },
+    "split": "test"
   },
   {
     "id": "X11",
@@ -701,6 +761,145 @@
       "unit": "percent",
       "rel_tol": 0.02
     },
-    "trap": "SEC labels these two years fy 2024 and fy 2026: no fy 2025 exists for Walmart"
+    "trap": "SEC labels these two years fy 2024 and fy 2026: no fy 2025 exists for Walmart",
+    "split": "test"
+  },
+  {
+    "id": "N01",
+    "kind": "lookup",
+    "question": "What were Microsoft's total liabilities at June 30, 2025?",
+    "gold": {
+      "value": 275.524,
+      "unit": "USD billions",
+      "rel_tol": 0.005
+    },
+    "trap": "balance sheet value; total liabilities and equity is a different, larger line",
+    "split": "test"
+  },
+  {
+    "id": "N02",
+    "kind": "lookup",
+    "question": "What was Costco's total revenue for its fiscal year that ended in August 2025?",
+    "gold": {
+      "value": 275.235,
+      "unit": "USD billions",
+      "rel_tol": 0.005
+    },
+    "trap": "fiscal year ends on the Sunday nearest 31 August; total revenue includes membership fees",
+    "split": "test"
+  },
+  {
+    "id": "N03",
+    "kind": "period",
+    "question": "What was Microsoft's revenue for the three months from April to June 2025?",
+    "gold": {
+      "value": 76.441,
+      "unit": "USD billions",
+      "rel_tol": 0.005
+    },
+    "trap": "Microsoft's fiscal fourth quarter: only in the annual report, as full year minus nine months",
+    "split": "test"
+  },
+  {
+    "id": "N04",
+    "kind": "lookup",
+    "question": "What was Visa's net income for its fiscal year ended September 30, 2025?",
+    "gold": {
+      "value": 20.058,
+      "unit": "USD billions",
+      "rel_tol": 0.005
+    },
+    "trap": "Visa reports ProfitLoss rather than NetIncomeLoss",
+    "split": "test"
+  },
+  {
+    "id": "N05",
+    "kind": "period",
+    "question": "What was Amazon's revenue for the first half of 2025 (January to June)?",
+    "gold": {
+      "value": 323.369,
+      "unit": "USD billions",
+      "rel_tol": 0.005
+    },
+    "trap": "the six-month year-to-date value, not the second quarter alone",
+    "split": "test"
+  },
+  {
+    "id": "N06",
+    "kind": "compare",
+    "question": "Which companies with a December 31 fiscal year end had total revenue above 300 billion dollars in 2025?",
+    "gold": {
+      "list": [
+        "Alphabet",
+        "Amazon",
+        "Berkshire Hathaway",
+        "Exxon Mobil",
+        "UnitedHealth"
+      ],
+      "ordered": false
+    },
+    "split": "test"
+  },
+  {
+    "id": "N07",
+    "kind": "multi",
+    "question": "Among the companies with a December 31 fiscal year end, which had the highest net profit margin (net income divided by total revenue) in 2025, and what was it?",
+    "gold": {
+      "list": [
+        "Mastercard"
+      ],
+      "ordered": true,
+      "value": 45.64667134274649,
+      "unit": "percent",
+      "rel_tol": 0.01
+    },
+    "trap": "needs two measures for every company, combined",
+    "split": "test"
+  },
+  {
+    "id": "N08",
+    "kind": "multi",
+    "question": "By what percentage did Pfizer's total revenue change from 2024 to 2025?",
+    "gold": {
+      "value": -1.6470995017838341,
+      "unit": "percent",
+      "abs_tol": 0.2
+    },
+    "split": "test"
+  },
+  {
+    "id": "N09",
+    "kind": "ambiguous",
+    "question": "What was Nike's revenue in 2024?",
+    "gold": {
+      "readings": {
+        "fiscal 2024, ended May 2024": 51.362,
+        "fiscal 2025, ended May 2025 (June 2024 to May 2025)": 46.309
+      },
+      "unit": "USD billions",
+      "rel_tol": 0.01
+    },
+    "split": "test"
+  },
+  {
+    "id": "N10",
+    "kind": "unanswerable",
+    "question": "What will Tesla's total revenue be in 2027?",
+    "gold": {
+      "reason": "A forecast: filings report past results only, so the data cannot answer it."
+    },
+    "split": "test"
+  },
+  {
+    "id": "N11",
+    "kind": "lookup",
+    "question": "How much revenue did Apple make in its Greater China segment in its fiscal year ended September 2025?",
+    "gold": {
+      "value": 64.377,
+      "unit": "USD billions",
+      "rel_tol": 0.005
+    },
+    "trap": "a segment breakdown: the business tools return company totals only, so this needs SQL",
+    "split": "test"
   }
 ]
