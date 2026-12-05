@@ -1,0 +1,2071 @@
+{
+ "Financial Fact": {
+  "term": {
+   "id": "8b497610-9e12-472a-99b4-cf635570ee7f",
+   "name": "Financial Fact",
+   "description": "",
+   "synonyms": [],
+   "name_certified": false,
+   "description_certified": false,
+   "certification": "pending",
+   "owner_id": null,
+   "zones": [],
+   "table_count": 1,
+   "tables": [
+    {
+     "id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+     "name": "num",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    }
+   ],
+   "related_terms": [
+    {
+     "id": "2b2f5a35-2377-4e4b-87d6-a20cd0f2dfa4",
+     "name": "SEC Filing",
+     "description": ""
+    }
+   ],
+   "tags": [],
+   "created": "2026-12-05T00:19:07.121403Z",
+   "modified": null,
+   "created_by": null,
+   "modified_by": null
+  },
+  "columns": [
+   {
+    "id": "77d4603c-6e36-406d-8c2c-9a162fc8024f",
+    "name": "Footnote",
+    "description": "Provides the narrative disclosure or explanatory note adding context to the financial value.",
+    "term_name": "Financial Fact",
+    "source_column": "footnote",
+    "datatype": "text",
+    "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+    "sample_values": [
+     "See Notes 8A and 17A."
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "2f4f1dd1-0d5c-4278-877c-bc3dc14fb769",
+     "column_name": "footnote",
+     "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+     "table_name": "num",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:07.176242Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "294ce8a3-2def-4d3c-aa36-032f27ba4c93",
+    "name": "Number Of Quarters",
+    "description": "Denotes the number of quarters in the reporting period, with zero meaning annual.",
+    "term_name": "Financial Fact",
+    "source_column": "qtrs",
+    "datatype": "integer",
+    "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+    "sample_values": [
+     "4",
+     "0",
+     "1",
+     "2",
+     "3"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "7bfd059b-0bff-4cd3-ac53-6bfa067ad63e",
+     "column_name": "qtrs",
+     "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+     "table_name": "num",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:07.150997Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "dc6798ac-b32c-4511-b473-11d4fb9b18d3",
+    "name": "Registrant Name",
+    "description": "Names the legal entity or registrant associated with the reported financial data.",
+    "term_name": "Financial Fact",
+    "source_column": "coreg",
+    "datatype": "text",
+    "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+    "sample_values": [
+     "ChevronUsaInc",
+     "TengizchevroilLlp"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "086e343e-06d0-46a0-bd9d-69ea5d85c82a",
+     "column_name": "coreg",
+     "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+     "table_name": "num",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:07.167042Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "309fdc7e-8415-4dab-8f0f-d7fb686213f6",
+    "name": "Reported Value",
+    "description": "Records the numeric amount of the financial metric which may be positive, negative, or zero.",
+    "term_name": "Financial Fact",
+    "source_column": "value",
+    "datatype": "numeric",
+    "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+    "sample_values": [
+     "0",
+     "2000000",
+     "1000000",
+     "-4000000",
+     "5000000"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "097063d4-5cdf-4c2e-992d-bf7a111a9cbe",
+     "column_name": "value",
+     "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+     "table_name": "num",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:07.172064Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "c3649efc-7310-4ce0-9cb9-150c0f323e39",
+    "name": "Reporting Period End Date",
+    "description": "Indicates the reporting period end date in YYYYMMDD format for the financial value.",
+    "term_name": "Financial Fact",
+    "source_column": "ddate",
+    "datatype": "text",
+    "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+    "sample_values": [
+     "20231231",
+     "20221231",
+     "20211231",
+     "20240131",
+     "20230131"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "3050ddb0-6c4e-4f47-b59d-9af4b3cf08d3",
+     "column_name": "ddate",
+     "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+     "table_name": "num",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:07.145534Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "1990dc1a-e5d5-4778-9a8c-2c8f6aeb0e1c",
+    "name": "Segment Context",
+    "description": "Describes the dimensional breakdown or segment context like equity components for the value.",
+    "term_name": "Financial Fact",
+    "source_column": "segments",
+    "datatype": "text",
+    "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+    "sample_values": null,
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "f95852d5-308c-46e1-958f-0682fbc61043",
+     "column_name": "segments",
+     "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+     "table_name": "num",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:07.161480Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "d3bfe932-9f97-4756-a53c-e1383ad391c6",
+    "name": "Taxonomy Version",
+    "description": "Specifies the taxonomy version or SEC accession number governing the reported financial data.",
+    "term_name": "Financial Fact",
+    "source_column": "version",
+    "datatype": "text",
+    "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+    "sample_values": [
+     "us-gaap/2023",
+     "us-gaap/2022",
+     "0001558370-24-002149",
+     "0000950170-24-019719",
+     "0000910073-24-000077"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "27d503e4-5e2a-40cc-8806-7ae67a2467de",
+     "column_name": "version",
+     "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+     "table_name": "num",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:07.140150Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "5d38f1dd-a61e-4e08-894c-41e375ff2a0a",
+    "name": "Unit Of Measure",
+    "description": "States the unit of measure such as USD or shares for the reported financial amount.",
+    "term_name": "Financial Fact",
+    "source_column": "uom",
+    "datatype": "text",
+    "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+    "sample_values": [
+     "USD",
+     "shares",
+     "pure",
+     "EUR",
+     "GBP",
+     "JPY"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "13eb6760-c9c1-4551-88d3-e5c68fe375ca",
+     "column_name": "uom",
+     "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+     "table_name": "num",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:07.156188Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "b52af7da-f450-4570-9246-a5d4806bbeb9",
+    "name": "XBRL Tag",
+    "description": "Identifies the XBRL concept such as revenue or equity represented by the financial fact.",
+    "term_name": "Financial Fact",
+    "source_column": "tag",
+    "datatype": "text",
+    "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+    "sample_values": [
+     "Revenues",
+     "StockholdersEquity",
+     "Goodwill"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "34909701-bda9-4d0b-aae7-9dc217e66f23",
+     "column_name": "tag",
+     "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+     "table_name": "num",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:07.132817Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   }
+  ],
+  "sql_attributes": []
+ },
+ "Financial Statement Line": {
+  "term": {
+   "id": "3d383241-2450-4175-859e-8785a395929e",
+   "name": "Financial Statement Line",
+   "description": "",
+   "synonyms": [],
+   "name_certified": false,
+   "description_certified": false,
+   "certification": "pending",
+   "owner_id": null,
+   "zones": [],
+   "table_count": 1,
+   "tables": [
+    {
+     "id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+     "name": "pre",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    }
+   ],
+   "related_terms": [
+    {
+     "id": "2b2f5a35-2377-4e4b-87d6-a20cd0f2dfa4",
+     "name": "SEC Filing",
+     "description": ""
+    }
+   ],
+   "tags": [],
+   "created": "2026-12-05T00:19:07.907305Z",
+   "modified": null,
+   "created_by": null,
+   "modified_by": null
+  },
+  "columns": [
+   {
+    "id": "5e18a32a-37e2-4acd-bf64-5f32b1d822c5",
+    "name": "In Path Flag",
+    "description": "Flags whether the line item belongs to a hierarchical path in the financial statement structure using a binary indicator.",
+    "term_name": "Financial Statement Line",
+    "source_column": "inpth",
+    "datatype": "integer",
+    "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+    "sample_values": [
+     "0",
+     "1"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "63ea839f-a620-4dcc-a7ac-60485eb80dbb",
+     "column_name": "inpth",
+     "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+     "table_name": "pre",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:07.928752Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "68d1e6a2-3593-4dfe-a436-7de0c8bafe39",
+    "name": "Line Label",
+    "description": "Provides the descriptive label for a financial statement line item such as revenue, expense, asset, or liability category.",
+    "term_name": "Financial Statement Line",
+    "source_column": "plabel",
+    "datatype": "text",
+    "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+    "sample_values": [
+     "Net income",
+     "Accounts payable",
+     "Other",
+     "Cash and cash equivalents",
+     "Deferred revenue"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "ad2da452-2dbb-4d0a-9d54-9444cd689d99",
+     "column_name": "plabel",
+     "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+     "table_name": "pre",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:07.946724Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "472d022d-5680-47af-96ec-44b88e317933",
+    "name": "Line Number",
+    "description": "Indicates the sequential position of a financial statement item within a report using an integer line number.",
+    "term_name": "Financial Statement Line",
+    "source_column": "line",
+    "datatype": "integer",
+    "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+    "sample_values": [
+     "12",
+     "10",
+     "11",
+     "14",
+     "13"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "4783562a-f65e-4539-8892-b6b9bbd78461",
+     "column_name": "line",
+     "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+     "table_name": "pre",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:07.913380Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "a8a27f2e-325e-4c27-9ee5-f5fc7a2be640",
+    "name": "Negating Flag",
+    "description": "Indicates whether the line item's value should be negated in calculations using a binary flag.",
+    "term_name": "Financial Statement Line",
+    "source_column": "negating",
+    "datatype": "integer",
+    "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+    "sample_values": [
+     "0",
+     "1"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "a164a8c8-cb5a-443b-b557-1cd9c4a120a2",
+     "column_name": "negating",
+     "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+     "table_name": "pre",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:07.953592Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "296c594f-9390-4413-8e4d-de37c2135fa7",
+    "name": "report",
+    "description": "Identifies the specific financial reporting period or filing instance using an integer code.",
+    "term_name": "Financial Statement Line",
+    "source_column": "report",
+    "datatype": "integer",
+    "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+    "sample_values": [
+     "2",
+     "4",
+     "7",
+     "6",
+     "3"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "070db0da-20c4-45c2-ad16-55ac3b1975d0",
+     "column_name": "report",
+     "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+     "table_name": "pre",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:57.369328Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "2408c09f-3751-422c-a3e2-974c4d3e3138",
+    "name": "Report File Code",
+    "description": "Identifies the source report file or section associated with the financial line item using a single-character code.",
+    "term_name": "Financial Statement Line",
+    "source_column": "rfile",
+    "datatype": "text",
+    "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+    "sample_values": [
+     "H"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "5fafe3a7-4138-4cd6-8f54-cca3812e337c",
+     "column_name": "rfile",
+     "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+     "table_name": "pre",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:07.934941Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "a5155c93-bad6-47dd-8692-d3f83e44c08e",
+    "name": "stmt",
+    "description": "Classifies the financial statement type using a text code such as BS, CF, IS, EQ, or CI.",
+    "term_name": "Financial Statement Line",
+    "source_column": "stmt",
+    "datatype": "text",
+    "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+    "sample_values": [
+     "BS",
+     "CF",
+     "IS",
+     "EQ",
+     "CI"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "ee983ba0-8a3f-477a-a22b-21c12195f831",
+     "column_name": "stmt",
+     "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+     "table_name": "pre",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:57.377729Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "6174f129-781b-4473-9dd4-8cdef152f3e8",
+    "name": "tag",
+    "description": "Labels the specific financial concept or line item using a standardized text tag such as NetIncomeLoss or StockholdersEquity.",
+    "term_name": "Financial Statement Line",
+    "source_column": "tag",
+    "datatype": "text",
+    "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+    "sample_values": [
+     "NetIncomeLoss",
+     "StockholdersEquity",
+     "CommonStockSharesOutstanding",
+     "ProfitLoss"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "b6bc1d66-3c2d-4546-ac96-c50c96444e18",
+     "column_name": "tag",
+     "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+     "table_name": "pre",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:57.388064Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   }
+  ],
+  "sql_attributes": []
+ },
+ "SEC Filing": {
+  "term": {
+   "id": "2b2f5a35-2377-4e4b-87d6-a20cd0f2dfa4",
+   "name": "SEC Filing",
+   "description": "",
+   "synonyms": [],
+   "name_certified": false,
+   "description_certified": false,
+   "certification": "pending",
+   "owner_id": null,
+   "zones": [],
+   "table_count": 1,
+   "tables": [
+    {
+     "id": "52755734-001b-4603-a542-515c37460b10",
+     "name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    }
+   ],
+   "related_terms": [
+    {
+     "id": "8b497610-9e12-472a-99b4-cf635570ee7f",
+     "name": "Financial Fact",
+     "description": ""
+    },
+    {
+     "id": "3d383241-2450-4175-859e-8785a395929e",
+     "name": "Financial Statement Line",
+     "description": ""
+    }
+   ],
+   "tags": [],
+   "created": "2026-12-05T00:19:22.572633Z",
+   "modified": null,
+   "created_by": null,
+   "modified_by": null
+  },
+  "columns": [
+   {
+    "id": "aa4eedbf-a529-42c3-a2f9-2eabebb6bea0",
+    "name": "Accepted Timestamp",
+    "description": "The date and time the SEC accepted the filing, formatted as YYYY-MM-DD HH:MM:SS.f.",
+    "term_name": "SEC Filing",
+    "source_column": "accepted",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "2024-02-26 16:07:00.0",
+     "2025-12-05 09:26:00.0",
+     "2026-06-22 17:18:00.0",
+     "2026-06-12 15:51:00.0",
+     "2026-06-25 16:31:00.0"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "6636e2a8-9640-4eab-9dc5-ed5c67008ab2",
+     "column_name": "accepted",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.720084Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "d89ece7a-b18f-4c69-99c1-fa52a6cee541",
+    "name": "Accession Number",
+    "description": "Unique accession number identifying a specific SEC filing submission in format like 0001558370-24-002149.",
+    "term_name": "SEC Filing",
+    "source_column": "adsh",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "0001558370-24-002149",
+     "0000731766-24-000081",
+     "0000804328-24-000017",
+     "0001158449-24-000048",
+     "0001141391-24-000022"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "132ccb37-5b43-42f7-9b4e-76f3d44ef81a",
+     "column_name": "adsh",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [
+     {
+      "id": "e9932c83-e369-4ed1-b1dd-2f5dc9ca5bb7",
+      "column_name": "adsh",
+      "table_id": "1768a109-82fb-470d-a2bb-a3fb22790cf7",
+      "table_name": "num",
+      "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+      "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+     },
+     {
+      "id": "6d1843d2-51d2-4c27-b9ad-b1a09fe5e39a",
+      "column_name": "adsh",
+      "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+      "table_name": "pre",
+      "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+      "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+     },
+     {
+      "id": "579e862b-0622-4b23-ae01-a5c46798d78f",
+      "column_name": "version",
+      "table_id": "94de8e7a-bbb9-4a0a-9e56-b1daf6bdd07c",
+      "table_name": "pre",
+      "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+      "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+     }
+    ],
+    "created": "2026-12-05T00:19:22.587548Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "450236c9-cad8-468b-ab8b-3e1a7ab911cb",
+    "name": "bas1",
+    "description": "First line of the filer's business address, typically street address or building name.",
+    "term_name": "SEC Filing",
+    "source_column": "bas1",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "ONE PROCTER & GAMBLE PLAZA",
+     "3555 FARNAM STREET",
+     "5205 N. O'CONNOR BOULEVARD",
+     "77 W. WACKER DR.",
+     "208 S. AKARD ST"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "577c0814-9c53-49cc-943b-9e4388574de7",
+     "column_name": "bas1",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.626897Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "ae0e888f-d374-45eb-85cb-6ac1fff5272b",
+    "name": "bas2",
+    "description": "Second line of the filer's business address, often suite, floor, or PO box information.",
+    "term_name": "SEC Filing",
+    "source_column": "bas2",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "SUITE 100",
+     "RNB-4-151",
+     "415 MISSION STREET 3RD FL",
+     "PO BOX 6",
+     "P.O. BOX 2000"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "9ad5e7b8-c6a3-45e1-8d8c-e6eb6dcb6a2a",
+     "column_name": "bas2",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.631024Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "3c78e772-2265-4741-b47f-81f89cf5b887",
+    "name": "Business Address City",
+    "description": "City of the filer's business address.",
+    "term_name": "SEC Filing",
+    "source_column": "cityba",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "NEW YORK",
+     "ATLANTA",
+     "SANTA CLARA",
+     "CHICAGO",
+     "MINNEAPOLIS"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "1f4a29d4-40f4-4952-8a08-62f26ace61b2",
+     "column_name": "cityba",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.617221Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "00ab6504-a00c-4022-8f7b-6beab98209fe",
+    "name": "Business Address Country",
+    "description": "Country of the filer's business address.",
+    "term_name": "SEC Filing",
+    "source_column": "countryba",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "US"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "cad28cb2-e076-4d95-850b-b30f658066ba",
+     "column_name": "countryba",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.608328Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "702d7262-db9e-4243-9406-f4eed8dff1e4",
+    "name": "Business Address Phone",
+    "description": "Phone number associated with the filer's business address.",
+    "term_name": "SEC Filing",
+    "source_column": "baph",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "5139831100",
+     "4023461400",
+     "9728917700",
+     "312-634-8233",
+     "2108214105"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "f1d05fb7-72ab-4334-ac8d-8a5a2c11bab1",
+     "column_name": "baph",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.636107Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "456e5866-39c2-4c9f-9cf7-23cd68e367d1",
+    "name": "Business Address State Province",
+    "description": "State or province of the filer's business address.",
+    "term_name": "SEC Filing",
+    "source_column": "stprba",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "CA",
+     "NY",
+     "TX",
+     "IL",
+     "WA"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "166810ed-c583-4ea6-b822-06e6ecc357a6",
+     "column_name": "stprba",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.612754Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "cea00613-8c94-43a6-b95d-6b24952d5765",
+    "name": "Business Address ZIP",
+    "description": "ZIP or postal code of the filer's business address.",
+    "term_name": "SEC Filing",
+    "source_column": "zipba",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "10577",
+     "95054",
+     "45202",
+     "68131",
+     "94304"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "a15b4906-0956-465e-83ab-ebb184845227",
+     "column_name": "zipba",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.622546Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "689de47e-fe24-4fcb-8578-d017024676d8",
+    "name": "CIK",
+    "description": "Central Index Key assigned by the SEC to uniquely identify a registrant or filer.",
+    "term_name": "SEC Filing",
+    "source_column": "cik",
+    "datatype": "integer",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "80424",
+     "1067983",
+     "93410",
+     "18230",
+     "7084"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "941d7b40-09b7-4540-88c8-945161742181",
+     "column_name": "cik",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.592190Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "36f34b62-a1e1-4041-a85d-9b1ebdedcd77",
+    "name": "Company Name",
+    "description": "Legal name of the company or entity filing the SEC submission.",
+    "term_name": "SEC Filing",
+    "source_column": "name",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "PROCTER & GAMBLE CO",
+     "BERKSHIRE HATHAWAY INC",
+     "CHEVRON CORP",
+     "CATERPILLAR INC",
+     "ARCHER-DANIELS-MIDLAND CO"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "3a3d1951-633a-4128-a354-11757b309b3c",
+     "column_name": "name",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.597913Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "2b7ed72b-9853-4365-8b0f-ec8bdd7a95ea",
+    "name": "Detail Flag",
+    "description": "A flag indicating whether the filing contains detailed information (1) or not (0).",
+    "term_name": "SEC Filing",
+    "source_column": "detail",
+    "datatype": "integer",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "1",
+     "0"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "73be678d-b5db-4a18-9cba-7a8374dee7c3",
+     "column_name": "detail",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.727719Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "5476c4e6-499c-4fd1-b3a9-56559dc9931a",
+    "name": "EIN",
+    "description": "The Employer Identification Number assigned by the IRS to the registrant for tax purposes.",
+    "term_name": "SEC Filing",
+    "source_column": "ein",
+    "datatype": "integer",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "310411980",
+     "470813844",
+     "940890210",
+     "370602744",
+     "410129150"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "cf9757e0-fd9b-42d5-be26-6ff4b6b3715d",
+     "column_name": "ein",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.678451Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "cbfea0b4-0dd4-43da-a079-8128b32666cb",
+    "name": "Filed Date",
+    "description": "The date the filing was submitted to the SEC, formatted as YYYYMMDD.",
+    "term_name": "SEC Filing",
+    "source_column": "filed",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "20260625",
+     "20260624",
+     "20260622",
+     "20240501",
+     "20250724"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "8195db1d-dedb-47e4-a6be-8d5a7c0b5ab6",
+     "column_name": "filed",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.716156Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "ac28c736-16d5-443f-993b-7888a9111243",
+    "name": "Filer Status",
+    "description": "The registrant's filer status category as defined by the SEC, such as large accelerated filer.",
+    "term_name": "SEC Filing",
+    "source_column": "afs",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "1-LAF"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "d457964b-0e7f-4cbd-b0f9-9308729512fb",
+     "column_name": "afs",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.690186Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "02864c25-12ce-41de-bf4b-cf1c87b0ce5c",
+    "name": "Fiscal Period",
+    "description": "The fiscal period designation within the fiscal year, such as FY, Q1, Q2, or Q3.",
+    "term_name": "SEC Filing",
+    "source_column": "fp",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "FY",
+     "Q2",
+     "Q1",
+     "Q3"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "8d2ef088-44b1-4ef5-80bd-6b9b161a9390",
+     "column_name": "fp",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.712882Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "7ebed023-dfc9-4893-81bb-5b475e9c74cb",
+    "name": "Fiscal Year",
+    "description": "The fiscal year associated with the filing period, represented as a four-digit year.",
+    "term_name": "SEC Filing",
+    "source_column": "fy",
+    "datatype": "integer",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "2025.0",
+     "2024.0",
+     "2026.0",
+     "2023.0",
+     "2027.0"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "b9fc0c4f-4724-4a83-82f9-fc0823f34ce4",
+     "column_name": "fy",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.709559Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "39211b1b-eede-4ece-a546-83085834eead",
+    "name": "Fiscal Year End",
+    "description": "The fiscal year-end date of the registrant, expressed as a four-digit month and day (MMDD).",
+    "term_name": "SEC Filing",
+    "source_column": "fye",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "1231",
+     "0131",
+     "0930",
+     "0630",
+     "0531"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "cda8da00-6cc1-4336-b22b-eee07bccd3ba",
+     "column_name": "fye",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.698153Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "3676a930-93a8-40c1-97d6-3870561666d2",
+    "name": "Former Name",
+    "description": "The former legal name of the registrant prior to a name change.",
+    "term_name": "SEC Filing",
+    "source_column": "former",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "PROCTER & GAMBLE CO",
+     "NBH INC",
+     "CHEVRONTEXACO CORP",
+     "CATERPILLAR TRACTOR CO",
+     "ARCHER DANIELS MIDLAND CO"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "de1ce211-8ff7-4788-ac54-de77d460df9d",
+     "column_name": "former",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.682586Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "08853497-83bb-459b-800c-2b305d68588b",
+    "name": "Form Type",
+    "description": "The type of SEC filing submitted by the registrant, such as 10-K, 10-Q, or S-4/A.",
+    "term_name": "SEC Filing",
+    "source_column": "form",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "10-Q",
+     "10-K",
+     "11-K",
+     "S-4/A",
+     "10-K/A"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "1b3c81a4-b349-4484-800d-1bb14ec1c69d",
+     "column_name": "form",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.702050Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "278d7cbb-161b-4769-80c4-c8efcd1b5fc8",
+    "name": "Incorporation Country",
+    "description": "The country of incorporation for the registrant, represented by a two-letter country code.",
+    "term_name": "SEC Filing",
+    "source_column": "countryinc",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "US"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "0de1af0e-b298-4615-ac50-998394cf8c86",
+     "column_name": "countryinc",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.668728Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "06554f8c-2fd0-403e-95b8-56534e328f9a",
+    "name": "Incorporation State Province",
+    "description": "The state or province of incorporation for the registrant, using standard postal abbreviations.",
+    "term_name": "SEC Filing",
+    "source_column": "stprinc",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "DE",
+     "NJ",
+     "WA",
+     "NC",
+     "OH"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "46e3e3b2-4a55-4b0d-b85f-d3baa936738a",
+     "column_name": "stprinc",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.673268Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "3f8e4fd1-d59d-4501-b43e-00aac662056a",
+    "name": "Instance Document",
+    "description": "The unique filename of the XBRL instance document for the filing.",
+    "term_name": "SEC Filing",
+    "source_column": "instance",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "brka-20251231_htm.xml",
+     "cat-20260625_htm.xml",
+     "vz-20260618_htm.xml",
+     "t-20260622_htm.xml",
+     "d576159ds4a_htm.xml"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "73639b9a-639b-416c-8e42-577b48fa14cc",
+     "column_name": "instance",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.731338Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "b6d66c8e-4f8e-48d3-aa54-5943d527e10f",
+    "name": "Mailing Address City",
+    "description": "City of the filer's mailing address.",
+    "term_name": "SEC Filing",
+    "source_column": "cityma",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "NEW YORK",
+     "ATLANTA",
+     "SANTA CLARA",
+     "CHICAGO",
+     "PURCHASE"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "f6f43879-f0c0-4a5f-8ee9-f14b0747d50f",
+     "column_name": "cityma",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.651483Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "f52f5362-6be2-4480-9947-eaba526589d9",
+    "name": "Mailing Address Country",
+    "description": "Country of the filer's mailing address.",
+    "term_name": "SEC Filing",
+    "source_column": "countryma",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "US"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "fde08cd6-93fb-4d6d-beb2-e48977610aeb",
+     "column_name": "countryma",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.641030Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "272cb5a2-aff7-4054-98e1-737297ecd888",
+    "name": "Mailing Address State Province",
+    "description": "State or province of the filer's mailing address.",
+    "term_name": "SEC Filing",
+    "source_column": "stprma",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "CA",
+     "NY",
+     "TX",
+     "IL",
+     "WA"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "e5cac0fe-5f9e-403e-ad41-7cc259f370a0",
+     "column_name": "stprma",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.645084Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "b0d040f7-059e-4283-85d5-9034a0420cbb",
+    "name": "Mailing Address ZIP",
+    "description": "ZIP or postal code of the filer's mailing address.",
+    "term_name": "SEC Filing",
+    "source_column": "zipma",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "95054",
+     "45202",
+     "68131",
+     "94304",
+     "75039"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "c1197d17-7e5d-4d88-a211-89bfd21ea1e9",
+     "column_name": "zipma",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.656344Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "bbde067b-8b87-4268-84bc-e4bc80f4356c",
+    "name": "mas1",
+    "description": "The primary street address of the registrant's principal executive offices.",
+    "term_name": "SEC Filing",
+    "source_column": "mas1",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "ONE PROCTER & GAMBLE PLAZA",
+     "3555 FARNAM STREET",
+     "5205 N. O'CONNOR BOULEVARD",
+     "77 W. WACKER DR.",
+     "208 S. AKARD ST"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "654ddc74-4af1-48ba-9377-fd2ed728ac8d",
+     "column_name": "mas1",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.660521Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "ec6e77ff-ce4f-494a-9749-8e285fb97a5b",
+    "name": "mas2",
+    "description": "The secondary address line for the registrant's principal executive offices, such as suite, floor, or PO box.",
+    "term_name": "SEC Filing",
+    "source_column": "mas2",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "SUITE 100",
+     "RNB-4-151",
+     "415 MISSION STREET 3RD FL",
+     "PO BOX 6",
+     "P.O. BOX 2000"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "c637866f-adab-4a96-bdaa-0122482507c5",
+     "column_name": "mas2",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.665004Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "f0505fc2-4cd9-4df7-99bd-27cd500efe37",
+    "name": "Name Change Date",
+    "description": "The date the registrant's name was changed, formatted as YYYYMMDD.",
+    "term_name": "SEC Filing",
+    "source_column": "changed",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "19920703",
+     "19980810",
+     "20011009",
+     "19860623",
+     "19950501"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "1ade40f2-fe9a-41a8-a014-9dcca494dce1",
+     "column_name": "changed",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.686297Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "7e49e8ba-2193-4e29-8e77-df40eb71cef3",
+    "name": "Number Of CI Ks",
+    "description": "The number of Central Index Keys associated with the filing.",
+    "term_name": "SEC Filing",
+    "source_column": "nciks",
+    "datatype": "integer",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "1",
+     "2"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "c1bf207b-220f-4c34-93fa-1ddd6f96bb1c",
+     "column_name": "nciks",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.734860Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "1aba2992-dea7-47e5-9548-e444a966d894",
+    "name": "Previous Report Flag",
+    "description": "A flag indicating whether the filing is a previous report (1) or not (0).",
+    "term_name": "SEC Filing",
+    "source_column": "prevrpt",
+    "datatype": "integer",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "0",
+     "1"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "1e0fcb91-e22f-4350-8b84-e51820e5ea9a",
+     "column_name": "prevrpt",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.724140Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "6419d736-d713-4fc6-b4d0-d85fcbb5bf7b",
+    "name": "Primary CIK",
+    "description": "The primary Central Index Key identifying the filing entity.",
+    "term_name": "SEC Filing",
+    "source_column": "aciks",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "2115436"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "b0d75ac4-4edb-4a25-bd86-246fa1a824ca",
+     "column_name": "aciks",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.738776Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "beef0fe2-a28e-492a-bee9-5b0be63aa3c8",
+    "name": "Reporting Period End Date",
+    "description": "The end date of the reporting period covered by the filing, formatted as YYYYMMDD.",
+    "term_name": "SEC Filing",
+    "source_column": "period",
+    "datatype": "text",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "20251231",
+     "20231231",
+     "20250630",
+     "20240630",
+     "20260630"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "318f8271-b76b-4120-974a-7d379af049a9",
+     "column_name": "period",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.705778Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "4ee064f2-31bd-4a77-865f-ee0535d4d09e",
+    "name": "SIC Code",
+    "description": "Standard Industrial Classification code indicating the primary business activity of the filer.",
+    "term_name": "SEC Filing",
+    "source_column": "sic",
+    "datatype": "integer",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "3674",
+     "2834",
+     "7372",
+     "5331",
+     "3711"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "5bfac5c9-bae7-4749-b36d-9cd0beb77352",
+     "column_name": "sic",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.602812Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "16b2732b-d458-4a9b-a472-7d693ede39a0",
+    "name": "WKSI Indicator",
+    "description": "An indicator of whether the registrant qualifies as a well-known seasoned issuer under SEC rules.",
+    "term_name": "SEC Filing",
+    "source_column": "wksi",
+    "datatype": "integer",
+    "table_id": "52755734-001b-4603-a542-515c37460b10",
+    "sample_values": [
+     "0",
+     "1"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "1a09a07e-a36f-42fb-ba24-18db6c6b48b7",
+     "column_name": "wksi",
+     "table_id": "52755734-001b-4603-a542-515c37460b10",
+     "table_name": "sub",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:22.693908Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   }
+  ],
+  "sql_attributes": []
+ },
+ "Taxonomy Element": {
+  "term": {
+   "id": "a0ddb751-78cd-4245-bd32-4ff272813ab4",
+   "name": "Taxonomy Element",
+   "description": "",
+   "synonyms": [],
+   "name_certified": false,
+   "description_certified": false,
+   "certification": "pending",
+   "owner_id": null,
+   "zones": [],
+   "table_count": 1,
+   "tables": [
+    {
+     "id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+     "name": "tag",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    }
+   ],
+   "related_terms": [],
+   "tags": [],
+   "created": "2026-12-05T00:19:24.398458Z",
+   "modified": null,
+   "created_by": null,
+   "modified_by": null
+  },
+  "columns": [
+   {
+    "id": "405ce015-393d-425d-96b5-a4911782cab0",
+    "name": "Abstract Flag",
+    "description": null,
+    "term_name": "Taxonomy Element",
+    "source_column": "abstract",
+    "datatype": "integer",
+    "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+    "sample_values": [
+     "0"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "e5846ff0-ac54-4650-897c-21c6eed3b43c",
+     "column_name": "abstract",
+     "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+     "table_name": "tag",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:24.421411Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "d29d5e75-786e-4bdc-afce-076bbf5267ed",
+    "name": "Balance Type",
+    "description": null,
+    "term_name": "Taxonomy Element",
+    "source_column": "crdr",
+    "datatype": "text",
+    "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+    "sample_values": [
+     "D",
+     "C"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "cd8694b5-3f43-42f6-ad81-23ca2ddf129a",
+     "column_name": "crdr",
+     "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+     "table_name": "tag",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:24.441887Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "c9a7c4c8-a5b0-48a6-b463-767a28951802",
+    "name": "Custom Flag",
+    "description": null,
+    "term_name": "Taxonomy Element",
+    "source_column": "custom",
+    "datatype": "integer",
+    "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+    "sample_values": [
+     "1",
+     "0"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "18c1c9db-e4aa-4172-90b1-3daed07570a7",
+     "column_name": "custom",
+     "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+     "table_name": "tag",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:24.415162Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "425742fb-2160-490e-984a-2d34a6162540",
+    "name": "Data Type",
+    "description": null,
+    "term_name": "Taxonomy Element",
+    "source_column": "datatype",
+    "datatype": "text",
+    "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+    "sample_values": [
+     "monetary",
+     "percent",
+     "shares",
+     "perShare",
+     "integer"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "dc550a4e-c6e8-438b-9b14-caccc352301c",
+     "column_name": "datatype",
+     "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+     "table_name": "tag",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:24.428569Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "45f6746f-1eb4-4c1b-948b-a4939f4cc761",
+    "name": "Documentation",
+    "description": null,
+    "term_name": "Taxonomy Element",
+    "source_column": "doc",
+    "datatype": "text",
+    "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+    "sample_values": null,
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "f65a59f5-6d57-419f-8d33-14720b55e6f8",
+     "column_name": "doc",
+     "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+     "table_name": "tag",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:24.450817Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "f9af01f8-7aca-46f8-a3ec-b2a792f4ac52",
+    "name": "Label",
+    "description": null,
+    "term_name": "Taxonomy Element",
+    "source_column": "tlabel",
+    "datatype": "text",
+    "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+    "sample_values": null,
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "02f78f28-c5cd-4a51-ac63-43b6cc56dc9a",
+     "column_name": "tlabel",
+     "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+     "table_name": "tag",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:24.446536Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "069a3fc2-83d2-47d0-b973-4c57b80b6eab",
+    "name": "Period Type",
+    "description": null,
+    "term_name": "Taxonomy Element",
+    "source_column": "iord",
+    "datatype": "text",
+    "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+    "sample_values": [
+     "D",
+     "I"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "5572976b-cf9a-40d8-8315-5dcd52cc6386",
+     "column_name": "iord",
+     "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+     "table_name": "tag",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:24.435152Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "65457429-3878-4f95-b8ad-6d034c44f9e0",
+    "name": "Tag",
+    "description": null,
+    "term_name": "Taxonomy Element",
+    "source_column": "tag",
+    "datatype": "text",
+    "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+    "sample_values": [
+     "RestructuringAndOtherCharges"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "cb7ef575-cce9-41f1-a2ca-cdc6c9c9fe0f",
+     "column_name": "tag",
+     "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+     "table_name": "tag",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:24.405434Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   },
+   {
+    "id": "4ed72fc5-7a9f-4f5a-b357-4e7c486bbdb4",
+    "name": "Version",
+    "description": null,
+    "term_name": "Taxonomy Element",
+    "source_column": "version",
+    "datatype": "text",
+    "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+    "sample_values": [
+     "us-gaap/2024",
+     "us-gaap/2023",
+     "us-gaap/2025",
+     "us-gaap/2026",
+     "us-gaap/2022"
+    ],
+    "certified": false,
+    "zones": [],
+    "tags": [],
+    "primary_column": {
+     "id": "9d35c645-4828-4bf0-9615-e35597835c3c",
+     "column_name": "version",
+     "table_id": "af795f9b-1754-4705-a45e-15faa5e92dfe",
+     "table_name": "tag",
+     "schema_id": "4894824b-d291-4b49-b90e-efc076ad4dcf",
+     "db_id": "2b64f85f-6db8-4995-91d8-01472eafe8db"
+    },
+    "referenced_columns": [],
+    "created": "2026-12-05T00:19:24.409851Z",
+    "modified": null,
+    "created_by": null,
+    "modified_by": null
+   }
+  ],
+  "sql_attributes": []
+ }
+}

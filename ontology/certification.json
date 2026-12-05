@@ -1,0 +1,11 @@
+{
+  "_about": "Human review of the Auto Ontology draft. Every column description below is taken from SEC's readme for the Financial Statement Data Sets (shipped with each quarterly zip). The original draft is saved in terms_draft.json so the draft condition can be restored for testing.",
+  "columns": {
+    "num.qtrs": "Number of quarters the value covers. 0 = a point-in-time value (balance sheet items such as cash or total assets on ddate). 1 = one quarter. 4 = a full year. 2 or 3 = year-to-date values in quarterly reports. For an annual flow such as revenue or net income, use qtrs = 4.",
+    "sub.prevrpt": "1 = this filing was later amended: a newer filing (for example a 10-K/A) replaces its information. 0 = not amended.",
+    "num.coreg": "Co-registrant. NULL = the consolidated company as a whole. A non-NULL value means the number belongs to a specific co-registrant, the parent company alone, or another entity such as a guarantor, not the company total.",
+    "num.ddate": "End date of the period the value covers, as yyyymmdd, rounded to the nearest month end (a fiscal year ending on 28 September appears as 20240930).",
+    "num.segments": "Axis and member tags when the value is a breakdown (by product, region, business segment, equity component). NULL = the total, not a breakdown.",
+    "num.version": "For a standard tag, the taxonomy it comes from (for example us-gaap/2024). For a company's own custom tag, the accession number (adsh) of the filing that defined it."
+  }
+}
