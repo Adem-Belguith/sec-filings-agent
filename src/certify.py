@@ -1,7 +1,10 @@
-"""Apply ontology/certification.json to Auto Ontology: the human review step.
+"""Apply ontology/certification.json to Auto Ontology (the human review step), or undo it.
 
-Column descriptions are replaced and marked certified. --restore-draft puts the original
-draft text back (from ontology/terms_draft.json), so the draft condition can be tested again.
+  certify:          term descriptions, column descriptions (marked certified) and reviewed SQL attributes
+                    (each validated by Auto Ontology before it is created)
+  --restore-draft:  put back the draft text from ontology/terms_draft.json and delete the SQL attributes,
+                    so the draft condition can be tested again
+
 Usage: python src/certify.py [--restore-draft]
 """
 
@@ -23,23 +26,44 @@ def api(method, path, **kw):
     return r.json() if r.text else {}
 
 
+def data(x):
+    return x.get("data", x) if isinstance(x, dict) else x
+
+
 def main():
+    restore = "--restore-draft" in sys.argv
     draft = json.loads((ROOT / "ontology/terms_draft.json").read_text(encoding="utf-8"))
+    cert = json.loads((ROOT / "ontology/certification.json").read_text(encoding="utf-8"))
+    term_id = {name: t["term"]["id"] for name, t in draft.items()}
     cols = {f"{c['primary_column']['table_name']}.{c['source_column']}": (t["term"]["id"], c)
             for t in draft.values() for c in t["columns"]}
-    if "--restore-draft" in sys.argv:
-        wanted = {k: (cols[k][1].get("description"), False) for k in json.loads(
-            (ROOT / "ontology/certification.json").read_text(encoding="utf-8"))["columns"]}
-    else:
-        cert = json.loads((ROOT / "ontology/certification.json").read_text(encoding="utf-8"))
-        missing = [k for k in cert["columns"] if k not in cols]
-        if missing:
-            raise SystemExit(f"columns not in the ontology: {missing}")
-        wanted = {k: (v, True) for k, v in cert["columns"].items()}
-    for key, (desc, certified) in wanted.items():
-        term_id, c = cols[key]
-        api("PATCH", f"/api/terms/{term_id}/column-attributes/{c['id']}", json={"description": desc, "certified": certified})
-        print(f"  {key}: {'certified' if certified else 'draft restored'}")
+    missing = [k for k in cert["columns"] if k not in cols] + [k for k in cert["terms"] if k not in term_id]
+    if missing:
+        raise SystemExit(f"not in the ontology: {missing}")
+
+    # SQL attributes: always start from none, so re-running never duplicates them
+    for tid in term_id.values():
+        for a in data(api("GET", f"/api/terms/{tid}/sql-attributes")) or []:
+            api("DELETE", f"/api/sql-attributes/{a['id']}")
+
+    for name in cert["terms"]:
+        desc = (draft[name]["term"].get("description") or "") if restore else cert["terms"][name]
+        api("PATCH", f"/api/terms/{term_id[name]}", json={"description": desc, "description_certified": not restore})
+    for key in cert["columns"]:
+        tid, c = cols[key]
+        desc = c.get("description") if restore else cert["columns"][key]
+        api("PATCH", f"/api/terms/{tid}/column-attributes/{c['id']}", json={"description": desc, "certified": not restore})
+    n_sql = 0
+    if not restore:
+        for a in cert["sql_attributes"]:
+            v = data(api("POST", "/api/sql-attributes/validate", json={"expression": a["sql"], "term_id": term_id[a["term"]]}))
+            if not v.get("valid"):
+                raise SystemExit(f"Auto Ontology rejected '{a['name']}': {json.dumps(v)[:300]}")
+            api("POST", "/api/sql-attributes", json={"name": a["name"], "description": a["description"],
+                                                     "expression": a["sql"], "term_id": term_id[a["term"]]})
+            n_sql += 1
+    print(f"{'draft restored' if restore else 'certified'}: {len(cert['terms'])} terms, {len(cert['columns'])} columns, "
+          f"{n_sql} SQL attributes")
 
 
 if __name__ == "__main__":

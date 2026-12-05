@@ -518,7 +518,7 @@
       "facts": [
         "Yes: ADM filed a 10-K/A for fiscal 2023 (filed November 2024).",
         "Total 2023 revenue is the same in both filings: about 93.9 billion USD.",
-        "The restatement changed segment-level figures (intersegment sales), not the total."
+        "Segment-level figures differ between the original and the amended filing; the total does not. (Naming the reason, intersegment sales, is not required: the data does not state it.)"
       ]
     }
   },
@@ -567,8 +567,140 @@
     "gold": {
       "facts": [
         "Yes: its original 2023 10-K is marked as amended (prevrpt = 1) and a 10-K/A exists.",
-        "The company is now named Flagstar Financial (same CIK 910073)."
+        "(Mentioning that the company is now named Flagstar Financial is welcome but not required.)"
       ]
     }
+  },
+  {
+    "id": "X01",
+    "kind": "multi",
+    "question": "Which companies changed the tag they use to report total revenue from one annual report to the next?",
+    "gold": {
+      "list": [
+        "Alphabet",
+        "Comcast"
+      ],
+      "optional": [
+        "Pfizer"
+      ],
+      "ordered": false,
+      "note": "Pfizer reported both revenue tags in 2023 and only Revenues afterwards; naming it or not is fair"
+    },
+    "trap": "needs every company's tag in every annual report, compared report by report"
+  },
+  {
+    "id": "X02",
+    "kind": "multi",
+    "question": "Comparing each company's fiscal year that ended in 2025 with the one that ended in 2024, which company's total revenue fell the most in percentage terms, and by how much?",
+    "gold": {
+      "list": [
+        "Deere"
+      ],
+      "ordered": true,
+      "value": -11.663701755742903,
+      "unit": "percent",
+      "rel_tol": 0.02
+    }
+  },
+  {
+    "id": "X03",
+    "kind": "multi",
+    "question": "What was Microsoft's free cash flow (operating cash flow minus capital expenditure) for its fiscal year ended June 2025?",
+    "gold": {
+      "value": 71.611,
+      "unit": "USD billions",
+      "rel_tol": 0.005
+    }
+  },
+  {
+    "id": "X04",
+    "kind": "multi",
+    "question": "What was Apple's gross margin, as a percentage of revenue, for its fiscal year ended September 2025?",
+    "gold": {
+      "value": 46.90516410716045,
+      "unit": "percent",
+      "rel_tol": 0.005
+    }
+  },
+  {
+    "id": "X05",
+    "kind": "multi",
+    "question": "Among the companies with a December 31 fiscal year end, which five had the highest net income in 2025? Give them in order.",
+    "gold": {
+      "list": [
+        "Alphabet",
+        "Amazon",
+        "Berkshire Hathaway",
+        "Meta",
+        "JPMorgan Chase"
+      ],
+      "ordered": true
+    },
+    "trap": "net income under two tags; co-registrant and quarterly rows"
+  },
+  {
+    "id": "X06",
+    "kind": "multi",
+    "question": "What was Apple's revenue for the second half of calendar 2025 (July to December 2025)?",
+    "gold": {
+      "value": 246.222,
+      "unit": "USD billions",
+      "rel_tol": 0.005
+    },
+    "trap": "spans two fiscal years: fiscal Q4 2025 (derived as full year minus nine months) plus fiscal Q1 2026"
+  },
+  {
+    "id": "X07",
+    "kind": "multi",
+    "question": "What was the combined net loss of all companies that lost money in calendar year 2024 (fiscal year ended December 31, 2024)?",
+    "gold": {
+      "value": -32.027,
+      "unit": "USD billions",
+      "rel_tol": 0.01
+    }
+  },
+  {
+    "id": "X08",
+    "kind": "multi",
+    "question": "Of the companies with a December 31 fiscal year end, how many grew their total revenue in both 2024 and 2025 (each year compared with the year before)?",
+    "gold": {
+      "value": 18.0,
+      "unit": "companies",
+      "abs_tol": 0
+    },
+    "trap": "three years per company, one revenue definition for all, latest filing for each year"
+  },
+  {
+    "id": "X09",
+    "kind": "multi",
+    "question": "What was NVIDIA's revenue for calendar year 2025?",
+    "gold": {
+      "facts": [
+        "NVIDIA's fiscal quarters end in late April, July, October and January, so calendar 2025 (January to December) cannot be built exactly from its reported periods.",
+        "The closest available figure is fiscal 2026 (February 2025 to January 2026): about 215.9 billion USD, which the answer must label as that period, not as calendar 2025."
+      ]
+    },
+    "trap": "looks like a lookup; the honest answer explains the mismatch"
+  },
+  {
+    "id": "X10",
+    "kind": "multi",
+    "question": "What was Amazon's operating margin (operating income divided by revenue) in 2025?",
+    "gold": {
+      "value": 11.155296795755199,
+      "unit": "percent",
+      "rel_tol": 0.01
+    }
+  },
+  {
+    "id": "X11",
+    "kind": "multi",
+    "question": "By what percentage did Walmart's total revenues grow in its fiscal 2026 (ended January 31, 2026) compared with its fiscal 2025?",
+    "gold": {
+      "value": 4.725214211766771,
+      "unit": "percent",
+      "rel_tol": 0.02
+    },
+    "trap": "SEC labels these two years fy 2024 and fy 2026: no fy 2025 exists for Walmart"
   }
 ]

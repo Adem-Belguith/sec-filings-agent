@@ -1,11 +1,64 @@
 {
-  "_about": "Human review of the Auto Ontology draft. Every column description below is taken from SEC's readme for the Financial Statement Data Sets (shipped with each quarterly zip). The original draft is saved in terms_draft.json so the draft condition can be restored for testing.",
+  "_about": "Human review of the Auto Ontology draft, as a financial data team would certify it. Column meanings come from SEC's readme for the Financial Statement Data Sets (shipped with each quarterly zip). Definitions and rules are general house rules, the kind a data team writes once: they never contain the answer to a test question. The original draft is in terms_draft.json; `python src/certify.py --restore-draft` puts it back.",
+  "terms": {
+    "Financial Fact": "One number reported in one SEC filing (table num). The same economic fact appears many times: again as a prior-year comparison in later filings, as a quarter and as a year-to-date or full-year value, for subsidiaries and co-registrants as well as the whole company, and inside breakdowns by product, region or segment. A single fact is identified by company (sub.cik), tag, ddate, qtrs, uom, coreg and segments; for the company total use coreg IS NULL and segments IS NULL, and take the value from the latest filing that reports it (see the SQL attribute 'Latest reported value'). Annual reports carry no fourth-quarter value: Q4 = full year (qtrs = 4) minus the nine-month year-to-date value (qtrs = 3) of the same fiscal year. Companies report the same concept under different tags, and some change tag between years: use the SQL attributes 'Total revenue' and 'Net income' for a definition that is the same for every company.",
+    "SEC Filing": "One filing submitted to the SEC (table sub): a 10-K annual report, a 10-Q quarterly report, an amendment (form ending in /A) or another form. sub.cik identifies the company and stays the same when the company is renamed; sub.name is the name at the time of filing (New York Community Bancorp, for example, later filed as Flagstar Financial). Identify periods by sub.period (end date) and sub.fye (fiscal year end), not by sub.fy: SEC's fiscal-year label does not always match the company's own name for that year. When a filing has been amended, use the latest version (see 'Superseded filing'). Data note: the database holds filings made from January 2024 to September 2026; reports filed later (for example annual reports for fiscal years ending in September 2026 or later) are not in it.",
+    "Financial Statement Line": "Where a reported number appears in the company's primary financial statements (table pre): which statement (stmt), its line order and the label the company printed (plabel).",
+    "Taxonomy Element": "One XBRL tag (table tag) with its official label and definition. Standard tags come from the US GAAP taxonomy (version like us-gaap/2024); a company's own custom tags have version = the adsh of the filing that defined them. doc holds the official definition of the concept."
+  },
   "columns": {
     "num.qtrs": "Number of quarters the value covers. 0 = a point-in-time value (balance sheet items such as cash or total assets on ddate). 1 = one quarter. 4 = a full year. 2 or 3 = year-to-date values in quarterly reports. For an annual flow such as revenue or net income, use qtrs = 4.",
-    "sub.prevrpt": "1 = this filing was later amended: a newer filing (for example a 10-K/A) replaces its information. 0 = not amended.",
     "num.coreg": "Co-registrant. NULL = the consolidated company as a whole. A non-NULL value means the number belongs to a specific co-registrant, the parent company alone, or another entity such as a guarantor, not the company total.",
     "num.ddate": "End date of the period the value covers, as yyyymmdd, rounded to the nearest month end (a fiscal year ending on 28 September appears as 20240930).",
-    "num.segments": "Axis and member tags when the value is a breakdown (by product, region, business segment, equity component). NULL = the total, not a breakdown.",
-    "num.version": "For a standard tag, the taxonomy it comes from (for example us-gaap/2024). For a company's own custom tag, the accession number (adsh) of the filing that defined it."
-  }
+    "num.segments": "Axis and member tags when the value is a breakdown (by product, region, business segment, equity component). NULL = the total, not a breakdown. Breakdowns on different axes overlap: never add rows from different axes together.",
+    "num.version": "For a standard tag, the taxonomy it comes from (for example us-gaap/2024). For a company's own custom tag, the accession number (adsh) of the filing that defined it.",
+    "num.tag": "The XBRL concept the value reports (for example Revenues, NetIncomeLoss, Assets). Companies choose among several tags for the same concept; see the SQL attributes 'Total revenue' and 'Net income'.",
+    "num.uom": "Unit of measure: USD for amounts, shares for share counts. Per-share amounts such as earnings per share are also stored with uom USD.",
+    "sub.prevrpt": "1 = this filing was later amended: a newer filing (for example a 10-K/A) replaces its information. 0 = not flagged. The flag is not always set when an amendment exists; check for a later /A filing for the same period too.",
+    "sub.fy": "SEC's fiscal-year label for the filing. It does not always match the company's own name for that fiscal year (a year ending in January 2025 can be labelled 2024, and some companies' labels skip a year). Identify periods by sub.period and sub.fye instead.",
+    "sub.fye": "Fiscal year end of the company as MMDD (0930 = 30 September, 0131 = 31 January).",
+    "sub.form": "Type of filing: 10-K = annual report, 10-Q = quarterly report, a trailing /A = an amendment of that form. Other forms (S-4, 8-K and so on) are not financial statements for a period.",
+    "sub.name": "Company name at the time of filing. Names change (renames, mergers): use cik to identify a company across filings.",
+    "sub.period": "Balance sheet date of the filing: the end of the fiscal year or quarter it reports on, as yyyymmdd.",
+    "pre.stmt": "Statement the line appears on: BS = balance sheet, IS = income statement, CF = cash flow, EQ = equity, CI = comprehensive income, UN = unclassifiable.",
+    "pre.plabel": "The label the company printed for this line in its statement."
+  },
+  "sql_attributes": [
+    {
+      "term": "Financial Fact",
+      "name": "Total revenue",
+      "description": "House definition of total revenue, the same for every company: Revenues if the filing reports it; otherwise RevenueFromContractWithCustomerExcludingAssessedTax; for banks that report neither, RevenuesNetOfInterestExpense. Company total only (no co-registrant, no breakdown). Combine with qtrs and ddate for the period, and with 'Latest reported value' to keep one row per fact.",
+      "sql": "SELECT n.* FROM public.num n WHERE n.coreg IS NULL AND n.segments IS NULL AND n.uom = 'USD' AND (n.tag = 'Revenues' OR (n.tag = 'RevenueFromContractWithCustomerExcludingAssessedTax' AND NOT EXISTS (SELECT 1 FROM public.num r WHERE r.adsh = n.adsh AND r.ddate = n.ddate AND r.qtrs = n.qtrs AND r.tag = 'Revenues' AND r.coreg IS NULL AND r.segments IS NULL)) OR (n.tag = 'RevenuesNetOfInterestExpense' AND NOT EXISTS (SELECT 1 FROM public.num r WHERE r.adsh = n.adsh AND r.ddate = n.ddate AND r.qtrs = n.qtrs AND r.tag IN ('Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax') AND r.coreg IS NULL AND r.segments IS NULL)))"
+    },
+    {
+      "term": "Financial Fact",
+      "name": "Net income",
+      "description": "House definition of net income: NetIncomeLoss; for companies that report ProfitLoss instead (Mastercard, Visa, Caterpillar, Broadcom and Estee Lauder do), ProfitLoss. Company total only. Negative = a loss.",
+      "sql": "SELECT n.* FROM public.num n WHERE n.coreg IS NULL AND n.segments IS NULL AND n.uom = 'USD' AND (n.tag = 'NetIncomeLoss' OR (n.tag = 'ProfitLoss' AND NOT EXISTS (SELECT 1 FROM public.num r WHERE r.adsh = n.adsh AND r.ddate = n.ddate AND r.qtrs = n.qtrs AND r.tag = 'NetIncomeLoss' AND r.coreg IS NULL AND r.segments IS NULL)))"
+    },
+    {
+      "term": "Financial Fact",
+      "name": "Latest reported value",
+      "description": "Keeps one row per fact: the value from the most recent filing of that company that reports the same tag, period (ddate, qtrs), unit, co-registrant and breakdown. Use it to avoid counting prior-year comparisons and amended values twice.",
+      "sql": "SELECT n.* FROM public.num n JOIN public.sub s ON s.adsh = n.adsh WHERE NOT EXISTS (SELECT 1 FROM public.num n2 JOIN public.sub s2 ON s2.adsh = n2.adsh WHERE s2.cik = s.cik AND n2.tag = n.tag AND n2.ddate = n.ddate AND n2.qtrs = n.qtrs AND n2.uom = n.uom AND coalesce(n2.coreg, '') = coalesce(n.coreg, '') AND coalesce(n2.segments, '') = coalesce(n.segments, '') AND (s2.filed > s.filed OR (s2.filed = s.filed AND s2.adsh > s.adsh)))"
+    },
+    {
+      "term": "SEC Filing",
+      "name": "Annual report",
+      "description": "Annual reports: 10-K and amended 10-K/A filings.",
+      "sql": "SELECT s.* FROM public.sub s WHERE s.form IN ('10-K', '10-K/A')"
+    },
+    {
+      "term": "SEC Filing",
+      "name": "Quarterly report",
+      "description": "Quarterly reports: 10-Q and amended 10-Q/A filings.",
+      "sql": "SELECT s.* FROM public.sub s WHERE s.form IN ('10-Q', '10-Q/A')"
+    },
+    {
+      "term": "SEC Filing",
+      "name": "Superseded filing",
+      "description": "Filings replaced by a later amendment: flagged prevrpt = 1, or followed by a later filing of the same form with /A for the same company and period (the flag is not always set). Use the amendment instead.",
+      "sql": "SELECT s.* FROM public.sub s WHERE s.prevrpt = 1 OR EXISTS (SELECT 1 FROM public.sub a WHERE a.cik = s.cik AND a.form = s.form || '/A' AND a.period = s.period AND a.filed >= s.filed)"
+    }
+  ]
 }

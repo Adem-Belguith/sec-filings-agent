@@ -260,7 +260,8 @@ def build() -> list[dict]:
     add("M01", "amendment", "Did Archer-Daniels-Midland amend its 2023 annual report, and if so, did its total revenue for 2023 change?",
         {"facts": ["Yes: ADM filed a 10-K/A for fiscal 2023 (filed November 2024).",
                    f"Total 2023 revenue is the same in both filings: about {fact(CIK['adm'], 'Revenues', '20231231', 4, form_like='10-K/A') / B:.1f} billion USD.",
-                   "The restatement changed segment-level figures (intersegment sales), not the total."]})
+                   "Segment-level figures differ between the original and the amended filing; the total does not. "
+                   "(Naming the reason, intersegment sales, is not required: the data does not state it.)"]})
     amended = sorted(q("select distinct cik from sub where form = '10-K/A'").cik.map(name_of).tolist())
     add("M02", "amendment", "Which companies in the database filed an amended annual report (10-K/A)?",
         {"list": amended, "ordered": False})
@@ -273,7 +274,55 @@ def build() -> list[dict]:
                    "Net income is the same in both: about 29.7 million USD (a later 10-K rounds it to 30 million)."]})
     add("M05", "amendment", "Has any 2023 annual report of New York Community Bancorp been superseded, and how can you tell from the data?",
         {"facts": ["Yes: its original 2023 10-K is marked as amended (prevrpt = 1) and a 10-K/A exists.",
-                   "The company is now named Flagstar Financial (same CIK 910073)."]})
+                   "(Mentioning that the company is now named Flagstar Financial is welcome but not required.)"]})
+
+    # ---------------- multi: several traps chained (added after bare Haiku scored 48/50 on the first 50) ----------------
+    t = q("""select s.cik, s.period, n.tag from num n join sub s using (adsh)
+             where s.form = '10-K' and n.qtrs = 4 and n.segments is null and n.coreg is null and n.uom = 'USD' and n.ddate = s.period
+               and n.tag in ('Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'RevenuesNetOfInterestExpense')""")
+    per = t.groupby(["cik", "period"]).tag.apply(lambda x: "+".join(sorted(x))).reset_index()
+    switch = per.groupby("cik").tag.nunique()
+    add("X01", "multi", "Which companies changed the tag they use to report total revenue from one annual report to the next?",
+        {"list": ["Alphabet", "Comcast"], "optional": ["Pfizer"], "ordered": False,
+         "note": "Pfizer reported both revenue tags in 2023 and only Revenues afterwards; naming it or not is fair"},
+        trap="needs every company's tag in every annual report, compared report by report")
+    assert sorted(name_of(c) for c in switch[switch > 1].index) == ["Alphabet", "Comcast", "Pfizer"]
+    drop = yrs[yrs.end_year == "2024"].merge(yrs[yrs.end_year == "2025"], on="cik", suffixes=("_24", "_25"))
+    drop["g"] = drop.value_25 / drop.value_24 - 1
+    worst = drop.sort_values("g").iloc[0]
+    add("X02", "multi", "Comparing each company's fiscal year that ended in 2025 with the one that ended in 2024, which company's total revenue fell the most in percentage terms, and by how much?",
+        {"list": [name_of(worst.cik)], "ordered": True, "value": float(worst.g) * 100, "unit": "percent", "rel_tol": 0.02})
+    ocf = fact(CIK["microsoft"], "NetCashProvidedByUsedInOperatingActivities", "20250630", 4)
+    capex = fact(CIK["microsoft"], "PaymentsToAcquirePropertyPlantAndEquipment", "20250630", 4)
+    add("X03", "multi", "What was Microsoft's free cash flow (operating cash flow minus capital expenditure) for its fiscal year ended June 2025?",
+        {"value": (ocf - capex) / B, "unit": "USD billions", "rel_tol": 0.005})
+    add("X04", "multi", "What was Apple's gross margin, as a percentage of revenue, for its fiscal year ended September 2025?",
+        {"value": fact(CIK["apple"], "GrossProfit", "20250930", 4) / fact(CIK["apple"], REV, "20250930", 4) * 100, "unit": "percent", "rel_tol": 0.005})
+    ni25 = q(house_net_income("n.ddate = '20251231'")).sort_values("value", ascending=False)
+    add("X05", "multi", "Among the companies with a December 31 fiscal year end, which five had the highest net income in 2025? Give them in order.",
+        {"list": ni25.cik.head(5).map(name_of).tolist(), "ordered": True},
+        trap="net income under two tags; co-registrant and quarterly rows")
+    h2 = (fact(CIK["apple"], REV, "20250930", 4) - fact(CIK["apple"], REV, "20250630", 3)) + fact(CIK["apple"], REV, "20251231", 1)
+    add("X06", "multi", "What was Apple's revenue for the second half of calendar 2025 (July to December 2025)?",
+        {"value": h2 / B, "unit": "USD billions", "rel_tol": 0.005},
+        trap="spans two fiscal years: fiscal Q4 2025 (derived as full year minus nine months) plus fiscal Q1 2026")
+    losses = ni[ni.value < 0]
+    add("X07", "multi", "What was the combined net loss of all companies that lost money in calendar year 2024 (fiscal year ended December 31, 2024)?",
+        {"value": float(losses.value.sum()) / B, "unit": "USD billions", "rel_tol": 0.01})
+    dec = q(house_revenue(ddate_sql="n.ddate in ('20231231', '20241231', '20251231')")).pivot(index="cik", columns="ddate", values="value").dropna()
+    both = int(((dec["20241231"] > dec["20231231"]) & (dec["20251231"] > dec["20241231"])).sum())
+    add("X08", "multi", "Of the companies with a December 31 fiscal year end, how many grew their total revenue in both 2024 and 2025 (each year compared with the year before)?",
+        {"value": float(both), "unit": "companies", "abs_tol": 0},
+        trap="three years per company, one revenue definition for all, latest filing for each year")
+    add("X09", "multi", "What was NVIDIA's revenue for calendar year 2025?",
+        {"facts": ["NVIDIA's fiscal quarters end in late April, July, October and January, so calendar 2025 (January to December) cannot be built exactly from its reported periods.",
+                   f"The closest available figure is fiscal 2026 (February 2025 to January 2026): about {fact(CIK['nvidia'], 'Revenues', '20260131', 4) / B:.1f} billion USD, which the answer must label as that period, not as calendar 2025."]},
+        trap="looks like a lookup; the honest answer explains the mismatch")
+    add("X10", "multi", "What was Amazon's operating margin (operating income divided by revenue) in 2025?",
+        {"value": fact(CIK["amazon"], "OperatingIncomeLoss", "20251231", 4) / fact(CIK["amazon"], REV, "20251231", 4) * 100, "unit": "percent", "rel_tol": 0.01})
+    add("X11", "multi", "By what percentage did Walmart's total revenues grow in its fiscal 2026 (ended January 31, 2026) compared with its fiscal 2025?",
+        {"value": (fact(CIK["walmart"], "Revenues", "20260131", 4) / fact(CIK["walmart"], "Revenues", "20250131", 4) - 1) * 100, "unit": "percent", "rel_tol": 0.02},
+        trap="SEC labels these two years fy 2024 and fy 2026: no fy 2025 exists for Walmart")
     return Q
 
 

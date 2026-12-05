@@ -36,6 +36,9 @@ def main():
                 while chunk := buf.read(1 << 20):
                     cp.write(chunk)
             print(table, pg.execute(f"select count(*) from {table}").fetchone()[0])
+        # the agent's read-only login (created once, see docs) loses access when a table is recreated
+        if pg.execute("select 1 from pg_roles where rolname = 'agent'").fetchone():
+            pg.execute("grant select on all tables in schema public to agent")
 
 
 if __name__ == "__main__":

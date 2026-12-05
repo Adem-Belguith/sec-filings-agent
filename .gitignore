@@ -5,3 +5,4 @@ data/raw/
 data/*.duckdb
 runs/
 external/
+runs_invalid/
