@@ -9,3 +9,5 @@ runs_invalid/
 kaggle/data/
 kaggle/code/
 kaggle/code_upload/
+kaggle/out*/
+kaggle/status.log
