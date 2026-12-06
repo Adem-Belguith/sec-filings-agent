@@ -23,7 +23,7 @@ from harness import ENV, HARNESSES, NUDGE, ROOT, check_ontology, load_questions,
 
 # name -> (model id, endpoint, needs the NVIDIA key). qwen3.5-4b-32k is qwen3.5:4b with a 32K context (16K overflowed: Ollama silently drops the start, question included)
 # (Ollama's default on small GPUs is 4K, too short for tool results); built by ollama/Modelfile.
-MODELS = {"qwen": ("qwen3.5-4b-32k", "http://localhost:11434/v1/chat/completions", False),
+MODELS = {"qwen": ("qwen3.5-4b-32k", os.environ.get("OLLAMA_URL", "http://localhost:11434/v1/chat/completions"), False),
           "kimi": ("moonshotai/kimi-k3.1-pro", "https://integrate.api.nvidia.com/v1/chat/completions", True)}
 MAX_STEPS = 40
 TIMEOUT_S = 15 * 60
@@ -111,9 +111,10 @@ def main():
     ap.add_argument("--model", default="qwen", choices=list(MODELS))
     ap.add_argument("--questions")
     ap.add_argument("--reps", type=int, default=1)
+    ap.add_argument("--first-rep", type=int, default=1, help="start at this round (to finish a run begun elsewhere)")
     a = ap.parse_args()
     check_ontology(a.harness)
-    for rep in range(1, a.reps + 1):
+    for rep in range(a.first_rep, a.reps + 1):
         for q in load_questions(a.questions):
             r = run_one(a.model, a.harness, q, rep)
             s = r.get("submission") or {}

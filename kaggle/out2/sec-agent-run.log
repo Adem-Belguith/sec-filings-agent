@@ -1,0 +1,66 @@
+[{"stream_name":"stdout","time":1.2822880460000001,"data":"/kaggle/input/datasets\n"}
+,{"stream_name":"stdout","time":1.283915435,"data":"/kaggle/input/datasets/adembelguith2002\n"}
+,{"stream_name":"stdout","time":1.283935943,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-data\n"}
+,{"stream_name":"stdout","time":1.283941838,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code\n"}
+,{"stream_name":"stdout","time":2.304803536,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-data/ontology_sql_attributes.json\n"}
+,{"stream_name":"stdout","time":2.304834847,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-data/sec.sql\n"}
+,{"stream_name":"stdout","time":2.378151673,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/harnesses\n"}
+,{"stream_name":"stdout","time":2.378174749,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/ollama\n"}
+,{"stream_name":"stdout","time":2.378179187,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/questions\n"}
+,{"stream_name":"stdout","time":2.378183107,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/src\n"}
+,{"stream_name":"stdout","time":2.403801316,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/harnesses/base.md\n"}
+,{"stream_name":"stdout","time":2.403837629,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/harnesses/checks.md\n"}
+,{"stream_name":"stdout","time":2.403844129,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/harnesses/facts.md\n"}
+,{"stream_name":"stdout","time":2.403848205,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/harnesses/ontology.md\n"}
+,{"stream_name":"stdout","time":2.428579549,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/ollama/Modelfile\n"}
+,{"stream_name":"stdout","time":2.451926083,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/questions/bare_sample.txt\n"}
+,{"stream_name":"stdout","time":2.451942153,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/questions/questions.json\n"}
+,{"stream_name":"stdout","time":2.473907274,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/src/certify.py\n"}
+,{"stream_name":"stdout","time":2.473942221,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/src/harness.py\n"}
+,{"stream_name":"stdout","time":2.473947542,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/src/load_sec.py\n"}
+,{"stream_name":"stdout","time":2.473951925,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/src/pg.py\n"}
+,{"stream_name":"stdout","time":2.473955841,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/src/questions.py\n"}
+,{"stream_name":"stdout","time":2.473959422,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/src/run_claude.py\n"}
+,{"stream_name":"stdout","time":2.473963485,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/src/run_open.py\n"}
+,{"stream_name":"stdout","time":2.473968013,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/src/score.py\n"}
+,{"stream_name":"stdout","time":2.473972206,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/src/sec_server.py\n"}
+,{"stream_name":"stdout","time":2.47398434,"data":"/kaggle/input/datasets/adembelguith2002/sec-agent-code/src/to_postgres.py\n"}
+,{"stream_name":"stdout","time":2.478376611,"data":"+ apt-get -qq update \u0026\u0026 apt-get -qq install -y postgresql \u003e /dev/null\n"}
+,{"stream_name":"stderr","time":10.064109856,"data":"W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)\n"}
+,{"stream_name":"stdout","time":36.426668755,"data":"+ service postgresql start\n"}
+,{"stream_name":"stdout","time":36.483204497,"data":" * Starting PostgreSQL 16 database server\n"}
+,{"stream_name":"stdout","time":38.682181402,"data":"   ...done.\n"}
+,{"stream_name":"stdout","time":38.682541278,"data":"+ su postgres -c \"psql -q -c \\\"CREATE DATABASE sec\\\"\" \n"}
+,{"stream_name":"stdout","time":38.809677049,"data":"+ cat /kaggle/input/datasets/adembelguith2002/sec-agent-data/sec.sql | su postgres -c 'psql -q -d sec' \u003e /dev/null\n"}
+,{"stream_name":"stdout","time":40.360736437,"data":"+ su postgres -c \"psql -d sec -tc 'select count(*) from num'\" \n"}
+,{"stream_name":"stdout","time":40.448428933,"data":" 350144\n"}
+,{"stream_name":"stdout","time":40.448468995,"data":"\n"}
+,{"stream_name":"stdout","time":40.450227322,"data":"+ su postgres -c \"psql -q -d sec -c \\\"CREATE ROLE agent LOGIN PASSWORD 'agent-readonly';\n"}
+,{"stream_name":"stdout","time":40.45025711,"data":"   GRANT SELECT ON ALL TABLES IN SCHEMA public TO agent;\n"}
+,{"stream_name":"stdout","time":40.450263654,"data":"   ALTER ROLE agent SET default_transaction_read_only = on; ALTER ROLE agent SET statement_timeout = '30s';\\\"\" \n"}
+,{"stream_name":"stdout","time":40.795167297,"data":"+ rm -rf /kaggle/working/repo \u0026\u0026 cp -r /kaggle/input/datasets/adembelguith2002/sec-agent-code /kaggle/working/repo\n"}
+,{"stream_name":"stdout","time":41.949882113,"data":"+ pip install -q 'mcp==2.3.0' 'psycopg[binary]' requests pandas\n"}
+,{"stream_name":"stdout","time":48.130207789,"data":"+ nvidia-smi --query-gpu=name,memory.total --format=csv\n"}
+,{"stream_name":"stdout","time":48.160556083,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":48.160598841,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":48.160605294,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":48.167746641,"data":"+ curl -fsSL https://ollama.com/install.sh | sh \u003e /dev/null\n"}
+,{"stream_name":"stderr","time":49.125671588,"data":"\u003e\u003e\u003e Installing ollama to /usr/local\n"}
+,{"stream_name":"stderr","time":50.805921138,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":50.806750565,"data":"  File \"/kaggle/src/script.py\", line 60, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":50.806776869,"data":"    sh(\"curl -fsSL https://ollama.com/install.sh | sh \u003e /dev/null\")\n"}
+,{"stream_name":"stderr","time":50.806785368999996,"data":"    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":50.806790391,"data":"  File \"/kaggle/src/script.py\", line 32, in sh\n"}
+,{"stream_name":"stderr","time":50.80679525,"data":"    subprocess.run(cmd, shell=True, check=True, **kw)\n"}
+,{"stream_name":"stderr","time":50.806800006,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":50.806804732,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
+,{"stream_name":"stderr","time":50.806810107,"data":"    raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":50.806814691,"data":"                             output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":50.806819443,"data":"subprocess.CalledProcessError: Command 'curl -fsSL https://ollama.com/install.sh | sh \u003e /dev/null' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":53.171800532,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":53.171834187,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":53.506000555,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":53.506026507,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":54.557226418,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":55.844540122,"data":"[NbConvertApp] Writing 293448 bytes to __results__.html\n"}
+]

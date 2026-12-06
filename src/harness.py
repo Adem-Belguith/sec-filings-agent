@@ -5,6 +5,7 @@ Each harness = which tool layers the server switches on + which prompt files mak
 """
 
 import json
+import sys
 from pathlib import Path
 
 import requests
@@ -45,13 +46,16 @@ def ontology_state() -> str:
 def check_ontology(harness: str):
     """Refuse to run if the live ontology is not in the state this harness needs, so conditions never mix."""
     want = HARNESSES[harness]["ontology"]
+    if want == "certified" and ENV.get("AO_SNAPSHOT") and "ontology" not in HARNESSES[harness]["layers"]:
+        return  # business tools read the exported certified definitions; the live ontology is not needed
     if want and ontology_state() != want:
         raise SystemExit(f"{harness} needs the {want} ontology, but Auto Ontology has the other one. "
                          f"Run: python src/certify.py{' --restore-draft' if want == 'draft' else ''}")
 
 
 def mcp_server_spec(harness: str, submit_path: Path) -> dict:
-    return {"command": str(ROOT / ".venv/Scripts/python.exe"), "args": [str(ROOT / "src/sec_server.py")],
+    venv = ROOT / ".venv/Scripts/python.exe"  # the laptop's venv; elsewhere (Kaggle) the running Python
+    return {"command": str(venv) if venv.exists() else sys.executable, "args": [str(ROOT / "src/sec_server.py")],
             "env": {"LAYERS": ",".join(HARNESSES[harness]["layers"]), "SUBMIT_PATH": str(submit_path)}}
 
 

@@ -6,3 +6,6 @@ data/*.duckdb
 runs/
 external/
 runs_invalid/
+kaggle/data/
+kaggle/code/
+kaggle/code_upload/

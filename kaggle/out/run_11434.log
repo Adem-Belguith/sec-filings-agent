@@ -1,0 +1,3 @@
+qwen T L02 r1: 195.6s, 3 tools, status=answered value='101.832' 
+qwen T L05 r1: 19.4s, 5 tools, status=answered value='2.04' 
+qwen T L07 r1: 115.2s, 40 tools, status=None value='None' 

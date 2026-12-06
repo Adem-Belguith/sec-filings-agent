@@ -157,6 +157,8 @@ if "facts" in LAYERS:
     # Business tools compiled from the certified ontology: the house definitions ('Total revenue', 'Net income')
     # are read from Auto Ontology at start-up, not written again here. One value per fact = the latest filing.
     def _attr_sql() -> dict[str, str]:
+        if ENV.get("AO_SNAPSHOT"):  # where Auto Ontology cannot run (Kaggle): its certified SQL attributes, exported
+            return {k: v["expression"] for k, v in json.loads(Path(ENV["AO_SNAPSHOT"]).read_text(encoding="utf-8")).items()}
         d = lambda x: x.get("data", x) if isinstance(x, dict) else x
         out = {}
         for t in d(json.loads(_ao("GET", "/api/terms", params={"query": "", "limit": 50})))["terms"]:
