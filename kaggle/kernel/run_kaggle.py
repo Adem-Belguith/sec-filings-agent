@@ -86,5 +86,6 @@ for harness, qids, first, last in JOBS:
     for p in procs:
         p.wait()
 sh(f"cp -r {REPO}/runs /kaggle/working/runs")
+sh("cd /kaggle/working && zip -qr runs.zip runs run_*.log")  # one file to download
 for port in PORTS:
     print(open(f"/kaggle/working/run_{port}.log").read()[-3000:])

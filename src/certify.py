@@ -4,11 +4,13 @@
                     (each validated by Auto Ontology before it is created)
   --restore-draft:  put back the draft text from ontology/terms_draft.json and delete the SQL attributes,
                     so the draft condition can be tested again
+  --export:         write the live SQL attributes to ontology/sql_attributes_export.json (for Colab)
 
-Usage: python src/certify.py [--restore-draft]
+Usage: python src/certify.py [--restore-draft | --export]
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -30,7 +32,21 @@ def data(x):
     return x.get("data", x) if isinstance(x, dict) else x
 
 
+def export():
+    """Write the live certified SQL attributes to ontology/sql_attributes_export.json, for places where Auto
+    Ontology cannot run (Colab): the business tools read this file instead (AO_SNAPSHOT)."""
+    draft = json.loads((ROOT / "ontology/terms_draft.json").read_text(encoding="utf-8"))
+    out = {}
+    for name, t in draft.items():
+        for a in data(api("GET", f"/api/terms/{t['term']['id']}/sql-attributes")) or []:
+            out[a["name"]] = {"term": name, "description": a.get("description"), "expression": a.get("expression") or a.get("sql")}
+    (ROOT / "ontology/sql_attributes_export.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"exported {len(out)} SQL attributes: {', '.join(out)}")
+
+
 def main():
+    if "--export" in sys.argv:
+        return export()
     restore = "--restore-draft" in sys.argv
     draft = json.loads((ROOT / "ontology/terms_draft.json").read_text(encoding="utf-8"))
     cert = json.loads((ROOT / "ontology/certification.json").read_text(encoding="utf-8"))
@@ -55,12 +71,15 @@ def main():
         api("PATCH", f"/api/terms/{tid}/column-attributes/{c['id']}", json={"description": desc, "certified": not restore})
     n_sql = 0
     if not restore:
+        done = {}  # a definition may build on earlier ones: {Total revenue} is replaced by that attribute's SQL
         for a in cert["sql_attributes"]:
-            v = data(api("POST", "/api/sql-attributes/validate", json={"expression": a["sql"], "term_id": term_id[a["term"]]}))
+            sql = re.sub(r"\{([^{}]+)\}", lambda m: done[m.group(1)], a["sql"])
+            v = data(api("POST", "/api/sql-attributes/validate", json={"expression": sql, "term_id": term_id[a["term"]]}))
             if not v.get("valid"):
                 raise SystemExit(f"Auto Ontology rejected '{a['name']}': {json.dumps(v)[:300]}")
             api("POST", "/api/sql-attributes", json={"name": a["name"], "description": a["description"],
-                                                     "expression": a["sql"], "term_id": term_id[a["term"]]})
+                                                     "expression": sql, "term_id": term_id[a["term"]]})
+            done[a["name"]] = sql
             n_sql += 1
     print(f"{'draft restored' if restore else 'certified'}: {len(cert['terms'])} terms, {len(cert['columns'])} columns, "
           f"{n_sql} SQL attributes")

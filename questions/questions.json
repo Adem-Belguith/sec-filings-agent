@@ -901,5 +901,173 @@
     },
     "trap": "a segment breakdown: the business tools return company totals only, so this needs SQL",
     "split": "test"
+  },
+  {
+    "id": "V01",
+    "kind": "lookup",
+    "question": "How much revenue did Amazon Web Services (AWS) bring in for Amazon in 2025?",
+    "gold": {
+      "value": 128.725,
+      "unit": "USD billions",
+      "rel_tol": 0.005
+    },
+    "trap": "a business segment, not the company total",
+    "split": "test"
+  },
+  {
+    "id": "V02",
+    "kind": "compare",
+    "question": "What share of Microsoft's total revenue in its fiscal year ended June 2025 came from its Intelligent Cloud segment?",
+    "gold": {
+      "value": 37.71954111115844,
+      "unit": "percent",
+      "rel_tol": 0.01
+    },
+    "trap": "the segment Intelligent Cloud, not the broader 'Microsoft Cloud' figure",
+    "split": "test"
+  },
+  {
+    "id": "V03",
+    "kind": "lookup",
+    "question": "How much revenue did Apple make from Mac in its fiscal year ended September 2024?",
+    "gold": {
+      "value": 29.984,
+      "unit": "USD billions",
+      "rel_tol": 0.005
+    },
+    "trap": "a product line in the earlier year: also repeated as a comparison in the 2025 report",
+    "split": "test"
+  },
+  {
+    "id": "V04",
+    "kind": "multi",
+    "question": "Among the companies whose fiscal year ends on September 30, which had the highest net profit margin (net income divided by total revenue) in the fiscal year that ended in September 2025, and what was it?",
+    "gold": {
+      "list": [
+        "Visa"
+      ],
+      "ordered": true,
+      "value": 50.145,
+      "unit": "percent",
+      "rel_tol": 0.01
+    },
+    "split": "test"
+  },
+  {
+    "id": "V05",
+    "kind": "compare",
+    "question": "What was Apple's net profit margin (net income divided by total revenue) in its fiscal year ended September 2025?",
+    "gold": {
+      "value": 26.91506412181824,
+      "unit": "percent",
+      "rel_tol": 0.01
+    },
+    "split": "test"
+  },
+  {
+    "id": "V06",
+    "kind": "period",
+    "question": "What was Apple's total revenue for calendar year 2024 (January to December 2024)?",
+    "gold": {
+      "value": 395.76,
+      "unit": "USD billions",
+      "rel_tol": 0.005
+    },
+    "trap": "Apple's fiscal year ends in September: four quarters from two fiscal years, one of them a fourth quarter",
+    "split": "test"
+  },
+  {
+    "id": "V07",
+    "kind": "period",
+    "question": "What was Nike's revenue for the three months from March to May 2025?",
+    "gold": {
+      "value": 11.097,
+      "unit": "USD billions",
+      "rel_tol": 0.005
+    },
+    "trap": "Nike's fiscal fourth quarter: full year minus nine months",
+    "split": "test"
+  },
+  {
+    "id": "V08",
+    "kind": "compare",
+    "question": "Which companies with a December 31 fiscal year end reported a net loss for 2025?",
+    "gold": {
+      "list": [
+        "Flagstar Financial (formerly New York Community Bancorp)",
+        "Ford",
+        "Intel"
+      ],
+      "ordered": false
+    },
+    "split": "test"
+  },
+  {
+    "id": "V09",
+    "kind": "compare",
+    "question": "How many companies with a December 31 fiscal year end had lower total revenue in 2025 than in 2024?",
+    "gold": {
+      "value": 10.0,
+      "unit": "companies",
+      "abs_tol": 0
+    },
+    "fell": [
+      "Advance Auto Parts",
+      "Archer-Daniels-Midland",
+      "Chevron",
+      "Comcast",
+      "Exxon Mobil",
+      "General Motors",
+      "Intel",
+      "Pfizer",
+      "Tesla",
+      "UPS"
+    ],
+    "split": "test"
+  },
+  {
+    "id": "V10",
+    "kind": "compare",
+    "question": "How many companies in the database have a fiscal year that ends in September?",
+    "gold": {
+      "value": 5.0,
+      "unit": "companies",
+      "abs_tol": 0
+    },
+    "split": "test"
+  },
+  {
+    "id": "V11",
+    "kind": "lookup",
+    "question": "What was Netflix's net income for 2025?",
+    "gold": {
+      "value": 10.981201,
+      "unit": "USD billions",
+      "rel_tol": 0.005
+    },
+    "split": "test"
+  },
+  {
+    "id": "V12",
+    "kind": "unanswerable",
+    "question": "What was Amazon's share of the US e-commerce market in 2025?",
+    "gold": {
+      "reason": "Market share is not in company filings' financial statements: the data cannot answer it."
+    },
+    "split": "test"
+  },
+  {
+    "id": "V13",
+    "kind": "ambiguous",
+    "question": "What was Microsoft's revenue in 2025?",
+    "gold": {
+      "readings": {
+        "fiscal 2025, ended June 2025": 281.724,
+        "calendar 2025 (January to December 2025)": 305.453
+      },
+      "unit": "USD billions",
+      "rel_tol": 0.01
+    },
+    "split": "test"
   }
 ]

@@ -1,0 +1,47 @@
+{
+  "Breakdown value": {
+    "term": "Financial Fact",
+    "description": "A part of a company total: one row per member of a breakdown axis. segments holds 'Axis=Member;' pairs, for example 'ProductOrService=IPhone;' (products and services), 'BusinessSegments=GreaterChinaSegment;ConsolidationItems=OperatingSegments;' (reported business segments) or 'Geographical=US;' (countries). Use the same tag as the company total, the same period (ddate, qtrs), and 'Latest reported value'. Add members only within one axis, and never add a member that is itself a subtotal of others (Apple's Product = IPhone + Mac + IPad + WearablesHomeandAccessories).",
+    "expression": "SELECT n.* FROM public.num n WHERE n.coreg IS NULL AND n.segments IS NOT NULL AND n.uom = 'USD'"
+  },
+  "Fourth-quarter value": {
+    "term": "Financial Fact",
+    "description": "The fourth fiscal quarter is not reported on its own: the annual report gives the full year. House rule: fourth-quarter value = the full-year value (qtrs 4, from a 10-K or 10-K/A) minus the nine-month year-to-date value (qtrs 3) of the same company, tag, unit and breakdown, for the nine months ending three months before the year end, taken from the latest filing that reports it. Result rows have qtrs = 1 and the year-end ddate.",
+    "expression": "SELECT a.adsh, a.tag, a.ddate, 1 AS qtrs, a.uom, a.value - q.value AS value, a.coreg, a.segments FROM public.num a JOIN public.sub sa ON sa.adsh = a.adsh AND sa.form IN ('10-K', '10-K/A') JOIN LATERAL (SELECT q.value FROM public.num q JOIN public.sub sq ON sq.adsh = q.adsh WHERE sq.cik = sa.cik AND q.tag = a.tag AND q.qtrs = 3 AND q.uom = a.uom AND q.coreg IS NOT DISTINCT FROM a.coreg AND q.segments IS NOT DISTINCT FROM a.segments AND q.ddate = to_char(date_trunc('month', to_date(a.ddate, 'YYYYMMDD')) - interval '2 months' - interval '1 day', 'YYYYMMDD') ORDER BY sq.filed DESC, sq.adsh DESC LIMIT 1) q ON true WHERE a.qtrs = 4"
+  },
+  "Latest reported value": {
+    "term": "Financial Fact",
+    "description": "Keeps one row per fact: the value from the most recent filing of that company that reports the same tag, period (ddate, qtrs), unit, co-registrant and breakdown. Use it to avoid counting prior-year comparisons and amended values twice.",
+    "expression": "SELECT n.* FROM public.num n JOIN public.sub s ON s.adsh = n.adsh WHERE NOT EXISTS (SELECT 1 FROM public.num n2 JOIN public.sub s2 ON s2.adsh = n2.adsh WHERE s2.cik = s.cik AND n2.tag = n.tag AND n2.ddate = n.ddate AND n2.qtrs = n.qtrs AND n2.uom = n.uom AND coalesce(n2.coreg, '') = coalesce(n.coreg, '') AND coalesce(n2.segments, '') = coalesce(n.segments, '') AND (s2.filed > s.filed OR (s2.filed = s.filed AND s2.adsh > s.adsh)))"
+  },
+  "Net income": {
+    "term": "Financial Fact",
+    "description": "House definition of net income: NetIncomeLoss; for companies that report ProfitLoss instead (Mastercard, Visa, Caterpillar, Broadcom and Estee Lauder do), ProfitLoss. Company total only. Negative = a loss.",
+    "expression": "SELECT n.* FROM public.num n WHERE n.coreg IS NULL AND n.segments IS NULL AND n.uom = 'USD' AND (n.tag = 'NetIncomeLoss' OR (n.tag = 'ProfitLoss' AND NOT EXISTS (SELECT 1 FROM public.num r WHERE r.adsh = n.adsh AND r.ddate = n.ddate AND r.qtrs = n.qtrs AND r.tag = 'NetIncomeLoss' AND r.coreg IS NULL AND r.segments IS NULL)))"
+  },
+  "Net profit margin": {
+    "term": "Financial Fact",
+    "description": "House definition of net profit margin: 'Net income' divided by 'Total revenue', in percent, for the same company, period (ddate, qtrs) and filing. Rows have the shape of num (tag NetProfitMargin, uom percent), so 'Latest reported value' applies. Undefined when revenue is zero or negative.",
+    "expression": "SELECT r.adsh, 'NetProfitMargin' AS tag, r.ddate, r.qtrs, 'percent' AS uom, round(100.0 * i.value / r.value, 4) AS value, r.coreg, r.segments FROM (SELECT n.* FROM public.num n WHERE n.coreg IS NULL AND n.segments IS NULL AND n.uom = 'USD' AND (n.tag = 'Revenues' OR (n.tag = 'RevenueFromContractWithCustomerExcludingAssessedTax' AND NOT EXISTS (SELECT 1 FROM public.num r WHERE r.adsh = n.adsh AND r.ddate = n.ddate AND r.qtrs = n.qtrs AND r.tag = 'Revenues' AND r.coreg IS NULL AND r.segments IS NULL)) OR (n.tag = 'RevenuesNetOfInterestExpense' AND NOT EXISTS (SELECT 1 FROM public.num r WHERE r.adsh = n.adsh AND r.ddate = n.ddate AND r.qtrs = n.qtrs AND r.tag IN ('Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax') AND r.coreg IS NULL AND r.segments IS NULL)))) r JOIN (SELECT n.* FROM public.num n WHERE n.coreg IS NULL AND n.segments IS NULL AND n.uom = 'USD' AND (n.tag = 'NetIncomeLoss' OR (n.tag = 'ProfitLoss' AND NOT EXISTS (SELECT 1 FROM public.num r WHERE r.adsh = n.adsh AND r.ddate = n.ddate AND r.qtrs = n.qtrs AND r.tag = 'NetIncomeLoss' AND r.coreg IS NULL AND r.segments IS NULL)))) i ON i.adsh = r.adsh AND i.ddate = r.ddate AND i.qtrs = r.qtrs AND i.uom = r.uom WHERE r.value > 0"
+  },
+  "Total revenue": {
+    "term": "Financial Fact",
+    "description": "House definition of total revenue, the same for every company: Revenues if the filing reports it; otherwise RevenueFromContractWithCustomerExcludingAssessedTax; for banks that report neither, RevenuesNetOfInterestExpense. Company total only (no co-registrant, no breakdown). Combine with qtrs and ddate for the period, and with 'Latest reported value' to keep one row per fact.",
+    "expression": "SELECT n.* FROM public.num n WHERE n.coreg IS NULL AND n.segments IS NULL AND n.uom = 'USD' AND (n.tag = 'Revenues' OR (n.tag = 'RevenueFromContractWithCustomerExcludingAssessedTax' AND NOT EXISTS (SELECT 1 FROM public.num r WHERE r.adsh = n.adsh AND r.ddate = n.ddate AND r.qtrs = n.qtrs AND r.tag = 'Revenues' AND r.coreg IS NULL AND r.segments IS NULL)) OR (n.tag = 'RevenuesNetOfInterestExpense' AND NOT EXISTS (SELECT 1 FROM public.num r WHERE r.adsh = n.adsh AND r.ddate = n.ddate AND r.qtrs = n.qtrs AND r.tag IN ('Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax') AND r.coreg IS NULL AND r.segments IS NULL)))"
+  },
+  "Annual report": {
+    "term": "SEC Filing",
+    "description": "Annual reports: 10-K and amended 10-K/A filings.",
+    "expression": "SELECT s.* FROM public.sub s WHERE s.form IN ('10-K', '10-K/A')"
+  },
+  "Quarterly report": {
+    "term": "SEC Filing",
+    "description": "Quarterly reports: 10-Q and amended 10-Q/A filings.",
+    "expression": "SELECT s.* FROM public.sub s WHERE s.form IN ('10-Q', '10-Q/A')"
+  },
+  "Superseded filing": {
+    "term": "SEC Filing",
+    "description": "Filings replaced by a later amendment: flagged prevrpt = 1, or followed by a later filing of the same form with /A for the same company and period (the flag is not always set). Use the amendment instead.",
+    "expression": "SELECT s.* FROM public.sub s WHERE s.prevrpt = 1 OR EXISTS (SELECT 1 FROM public.sub a WHERE a.cik = s.cik AND a.form = s.form || '/A' AND a.period = s.period AND a.filed >= s.filed)"
+  }
+}

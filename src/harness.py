@@ -22,6 +22,8 @@ HARNESSES = {
     "G_cert": {"layers": ["base", "checks", "guard", "ontology"],   "prompts": ["base", "checks", "ontology"],   "ontology": "certified"},
     # business tools compiled from the certified ontology's SQL attributes (read at server start)
     "T":      {"layers": ["base", "facts"],                         "prompts": ["base", "facts"],                "ontology": "certified"},
+    # tools v2: more certified definitions (breakdowns, margin, fourth quarter) and the tools built on them
+    "T2":     {"layers": ["base", "facts", "facts2"],               "prompts": ["base", "facts2"],               "ontology": "certified"},
 }
 
 NUDGE = "You have not called submit_answer yet. Call it now with your final answer."

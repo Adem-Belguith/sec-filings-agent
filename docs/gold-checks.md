@@ -59,3 +59,24 @@ Written after the business tools were frozen (git tag `tools-frozen-v1`), so the
 | N11 | Apple Greater China revenue, fiscal 2025 | 64.377 B | 64.4 B |
 
 N10 (Tesla's 2027 revenue) is a forecast: unanswerable from filings.
+
+## Test questions for tools v2 (V01–V13)
+
+Written while tools v2 was being built, after its tools had been checked against the existing questions, and never run against the tools before the v2 freeze. They test what v2 adds (breakdowns, margins, calendar periods, screens over many companies) plus a plain lookup, an unanswerable and an ambiguous question. Each gold value comes from its own query in `src/questions.py`, not from the tools.
+
+| Question | Company and figure | Gold | Check |
+|---|---|---|---|
+| V01 | Amazon Web Services segment revenue, 2025 | 128.725 B | segment row of the 2025 10-K |
+| V02 | Microsoft Intelligent Cloud share of revenue, fiscal 2025 | 106.265 / 281.724 = 37.72 % | segment and total rows of the same 10-K |
+| V03 | Apple Mac revenue, fiscal 2024 | 29.984 B | reported 29.98 B |
+| V04 | Highest net margin, September year end, fiscal 2025: Visa | 50.15 % | 20.058 B / 40.0 B |
+| V05 | Apple net margin, fiscal 2025 | 26.92 % | 112.0 B / 416.2 B |
+| V06 | Apple revenue, calendar 2024 | 90.753 + 85.777 + 94.930 + 124.300 = 395.76 B | quarters reported 90.8, 85.8, 94.9, 124.3 B |
+| V07 | Nike revenue, March–May 2025 (fiscal Q4) | 46.309 − 35.212 = 11.097 B | reported 11.1 B |
+| V08 | Net loss in 2025, December year end | Ford (−8.16 B, reports ProfitLoss), Intel (−0.27 B), Flagstar (−0.18 B) | Boeing's 2025 result is positive (2.24 B) |
+| V09 | Lower revenue in 2025 than 2024, December year end | 10: Advance Auto Parts, ADM, Chevron, Comcast, Exxon Mobil, General Motors, Intel, Pfizer, Tesla, UPS | house revenue rows, both years |
+| V10 | Companies with a September fiscal year end | 5: Apple, Qualcomm, Starbucks, Visa, Disney | latest fiscal year end per company |
+| V11 | Netflix net income, 2025 | 10.981 B | 10-K row |
+| V13 | Microsoft revenue "in 2025" | fiscal 2025: 281.724 B; calendar 2025: 305.453 B | four quarters, one a fiscal Q4 |
+
+V12 (Amazon's US e-commerce market share) is not in the financial statements: unanswerable.

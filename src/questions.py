@@ -367,6 +367,60 @@ def build() -> list[dict]:
          "unit": "USD billions", "rel_tol": 0.005},
         trap="a segment breakdown: the business tools return company totals only, so this needs SQL")
 
+    # ---------------- V: held-out test questions for tools v2, written before v2 was frozen and never used to build it ----------------
+    # Gold answers come from their own SQL here, not from the tools.
+    fye_now = q("select distinct on (cik) cik, fye from sub order by cik, filed desc").set_index("cik").fye
+    add("V01", "lookup", "How much revenue did Amazon Web Services (AWS) bring in for Amazon in 2025?",
+        {"value": fact(CIK["amazon"], REV, "20251231", 4, segments="BusinessSegments=AmazonWebServicesSegment;") / B,
+         "unit": "USD billions", "rel_tol": 0.005},
+        trap="a business segment, not the company total")
+    msft25 = fact(CIK["microsoft"], REV, "20250630", 4)
+    add("V02", "compare", "What share of Microsoft's total revenue in its fiscal year ended June 2025 came from its Intelligent Cloud segment?",
+        {"value": fact(CIK["microsoft"], REV, "20250630", 4, segments="BusinessSegments=IntelligentCloud;") / msft25 * 100,
+         "unit": "percent", "rel_tol": 0.01},
+        trap="the segment Intelligent Cloud, not the broader 'Microsoft Cloud' figure")
+    add("V03", "lookup", "How much revenue did Apple make from Mac in its fiscal year ended September 2024?",
+        {"value": fact(CIK["apple"], REV, "20240930", 4, segments="ProductOrService=Mac;") / B, "unit": "USD billions", "rel_tol": 0.005},
+        trap="a product line in the earlier year: also repeated as a comparison in the 2025 report")
+    sep = q(house_revenue(ddate_sql="n.ddate = '20250930'")).merge(q(house_net_income("n.ddate = '20250930'")), on="cik", suffixes=("_rev", "_ni"))
+    sep = sep[sep.cik.map(fye_now) == "0930"].copy()
+    sep["margin"] = sep.value_ni / sep.value_rev * 100
+    topsep = sep.sort_values("margin", ascending=False).iloc[0]
+    add("V04", "multi", "Among the companies whose fiscal year ends on September 30, which had the highest net profit margin (net income divided by total revenue) in the fiscal year that ended in September 2025, and what was it?",
+        {"list": [name_of(topsep.cik)], "ordered": True, "value": float(topsep.margin), "unit": "percent", "rel_tol": 0.01})
+    add("V05", "compare", "What was Apple's net profit margin (net income divided by total revenue) in its fiscal year ended September 2025?",
+        {"value": fact(CIK["apple"], "NetIncomeLoss", "20250930", 4) / fact(CIK["apple"], REV, "20250930", 4) * 100,
+         "unit": "percent", "rel_tol": 0.01})
+    aq = lambda dd, n: fact(CIK["apple"], REV, dd, n)
+    add("V06", "period", "What was Apple's total revenue for calendar year 2024 (January to December 2024)?",
+        {"value": (aq("20240331", 1) + aq("20240630", 1) + (aq("20240930", 4) - aq("20240630", 3)) + aq("20241231", 1)) / B,
+         "unit": "USD billions", "rel_tol": 0.005},
+        trap="Apple's fiscal year ends in September: four quarters from two fiscal years, one of them a fourth quarter")
+    add("V07", "period", "What was Nike's revenue for the three months from March to May 2025?",
+        {"value": (fact(CIK["nike"], REV, "20250531", 4) - fact(CIK["nike"], REV, "20250228", 3)) / B, "unit": "USD billions", "rel_tol": 0.005},
+        trap="Nike's fiscal fourth quarter: full year minus nine months")
+    ni25 = q(house_net_income("n.ddate = '20251231'"))
+    losers = sorted(ni25[(ni25.value < 0) & (ni25.cik.map(fye_now) == "1231")].cik.map(name_of))
+    add("V08", "compare", "Which companies with a December 31 fiscal year end reported a net loss for 2025?",
+        {"list": losers, "ordered": False})
+    r24, r25 = (q(house_revenue(ddate_sql=f"n.ddate = '{d}'")).set_index("cik").value for d in ("20241231", "20251231"))
+    both = r25.index.intersection(r24.index)
+    fell = [c for c in both if fye_now.get(c) == "1231" and r25[c] < r24[c]]
+    add("V09", "compare", "How many companies with a December 31 fiscal year end had lower total revenue in 2025 than in 2024?",
+        {"value": float(len(fell)), "unit": "companies", "abs_tol": 0}, fell=sorted(name_of(c) for c in fell))
+    add("V10", "compare", "How many companies in the database have a fiscal year that ends in September?",
+        {"value": float((fye_now == "0930").sum()), "unit": "companies", "abs_tol": 0})
+    add("V11", "lookup", "What was Netflix's net income for 2025?",
+        {"value": fact(CIK["netflix"], "NetIncomeLoss", "20251231", 4) / B, "unit": "USD billions", "rel_tol": 0.005})
+    add("V12", "unanswerable", "What was Amazon's share of the US e-commerce market in 2025?",
+        {"reason": "Market share is not in company filings' financial statements: the data cannot answer it."})
+    mq = lambda dd, n: fact(CIK["microsoft"], REV, dd, n)
+    add("V13", "ambiguous", "What was Microsoft's revenue in 2025?",
+        {"readings": {"fiscal 2025, ended June 2025": msft25 / B,
+                      "calendar 2025 (January to December 2025)": (mq("20250331", 1) + (mq("20250630", 4) - mq("20250331", 3))
+                                                                   + mq("20250930", 1) + mq("20251231", 1)) / B},
+         "unit": "USD billions", "rel_tol": 0.01})
+
     dev = {"L01", "L04", "L10", "L16", "P01", "C02", "A03", "U03", "M01", "X05"}  # used while building the tools
     for x in Q:
         x["split"] = "dev" if x["id"] in dev else "test"

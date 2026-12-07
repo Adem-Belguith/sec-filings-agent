@@ -59,6 +59,24 @@
       "name": "Superseded filing",
       "description": "Filings replaced by a later amendment: flagged prevrpt = 1, or followed by a later filing of the same form with /A for the same company and period (the flag is not always set). Use the amendment instead.",
       "sql": "SELECT s.* FROM public.sub s WHERE s.prevrpt = 1 OR EXISTS (SELECT 1 FROM public.sub a WHERE a.cik = s.cik AND a.form = s.form || '/A' AND a.period = s.period AND a.filed >= s.filed)"
+    },
+    {
+      "name": "Breakdown value",
+      "term": "Financial Fact",
+      "description": "A part of a company total: one row per member of a breakdown axis. segments holds 'Axis=Member;' pairs, for example 'ProductOrService=IPhone;' (products and services), 'BusinessSegments=GreaterChinaSegment;ConsolidationItems=OperatingSegments;' (reported business segments) or 'Geographical=US;' (countries). Use the same tag as the company total, the same period (ddate, qtrs), and 'Latest reported value'. Add members only within one axis, and never add a member that is itself a subtotal of others (Apple's Product = IPhone + Mac + IPad + WearablesHomeandAccessories).",
+      "sql": "SELECT n.* FROM public.num n WHERE n.coreg IS NULL AND n.segments IS NOT NULL AND n.uom = 'USD'"
+    },
+    {
+      "name": "Net profit margin",
+      "term": "Financial Fact",
+      "description": "House definition of net profit margin: 'Net income' divided by 'Total revenue', in percent, for the same company, period (ddate, qtrs) and filing. Rows have the shape of num (tag NetProfitMargin, uom percent), so 'Latest reported value' applies. Undefined when revenue is zero or negative.",
+      "sql": "SELECT r.adsh, 'NetProfitMargin' AS tag, r.ddate, r.qtrs, 'percent' AS uom, round(100.0 * i.value / r.value, 4) AS value, r.coreg, r.segments FROM ({Total revenue}) r JOIN ({Net income}) i ON i.adsh = r.adsh AND i.ddate = r.ddate AND i.qtrs = r.qtrs AND i.uom = r.uom WHERE r.value > 0"
+    },
+    {
+      "name": "Fourth-quarter value",
+      "term": "Financial Fact",
+      "description": "The fourth fiscal quarter is not reported on its own: the annual report gives the full year. House rule: fourth-quarter value = the full-year value (qtrs 4, from a 10-K or 10-K/A) minus the nine-month year-to-date value (qtrs 3) of the same company, tag, unit and breakdown, for the nine months ending three months before the year end, taken from the latest filing that reports it. Result rows have qtrs = 1 and the year-end ddate.",
+      "sql": "SELECT a.adsh, a.tag, a.ddate, 1 AS qtrs, a.uom, a.value - q.value AS value, a.coreg, a.segments FROM public.num a JOIN public.sub sa ON sa.adsh = a.adsh AND sa.form IN ('10-K', '10-K/A') JOIN LATERAL (SELECT q.value FROM public.num q JOIN public.sub sq ON sq.adsh = q.adsh WHERE sq.cik = sa.cik AND q.tag = a.tag AND q.qtrs = 3 AND q.uom = a.uom AND q.coreg IS NOT DISTINCT FROM a.coreg AND q.segments IS NOT DISTINCT FROM a.segments AND q.ddate = to_char(date_trunc('month', to_date(a.ddate, 'YYYYMMDD')) - interval '2 months' - interval '1 day', 'YYYYMMDD') ORDER BY sq.filed DESC, sq.adsh DESC LIMIT 1) q ON true WHERE a.qtrs = 4"
     }
   ]
 }

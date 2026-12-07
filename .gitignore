@@ -11,3 +11,6 @@ kaggle/code/
 kaggle/code_upload/
 kaggle/out*/
 kaggle/status.log
+colab/colab_upload.zip
+colab/out*/
+colab/*_upload.zip
