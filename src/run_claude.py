@@ -105,10 +105,11 @@ def main():
     ap.add_argument("--model", default="haiku", choices=list(MODELS))
     ap.add_argument("--questions")
     ap.add_argument("--reps", type=int, default=1)
+    ap.add_argument("--first-rep", type=int, default=1, help="start at this round (to finish an interrupted run)")
     a = ap.parse_args()
     check_ontology(a.harness)
     claude = find_claude()
-    for rep in range(1, a.reps + 1):
+    for rep in range(a.first_rep, a.reps + 1):
         for q in load_questions(a.questions):
             r = run_one(claude, a.model, a.harness, q, rep)
             s = r.get("submission") or {}
