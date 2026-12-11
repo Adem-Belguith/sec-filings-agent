@@ -55,13 +55,13 @@ Two versions of the tools:
 
 **They did not fix reasoning.** Multi-step questions stayed Qwen's weak spot (39% to 46%, against Haiku's 92–95%). The tools make each step reliable; chaining the steps is still the model's job.
 
-**For a strong model, tools are about cost.** Haiku's accuracy did not move (+0.4 points, interval −2.7 to +3.6). It used 3 tool calls instead of 5 and reported half the cost. It still missed one question every time: M04, which asks which filing to use for a restated year.
+**For a strong model, tools are about cost.** Haiku's accuracy did not move (+0.4 points, interval −2.7 to +3.6). It used 3 tool calls instead of 5 and reported half the cost (US$0.33 against US$0.69 for its 225 runs, as reported by Claude Code). It still missed one question every time: M04, which asks which filing to use for a restated year.
 
 **Without tools, the small model fails.** On a 22-question sample, Qwen with SQL only answered at most 1 correctly; most runs hit the 40-step limit.
 
 ## Reproduce
 
-Python 3.13, Postgres, and Ollama for Qwen.
+Python 3.13, Docker (NVIDIA Auto Ontology and its Postgres database run in Docker, from Auto Ontology's own compose files), and Ollama for Qwen.
 
 ```
 python src/load_sec.py            # SEC quarter zips unpacked in data/raw/<quarter>/ -> data/sec.duckdb
