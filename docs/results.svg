@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="638" viewBox="0 0 760 638" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">
+<rect width="760" height="638" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#191919">Share of correct answers on the 75 test questions (3 runs each)</text>
+<rect x="16" y="38" width="10" height="10" rx="2" fill="#9fc3ee"/><text x="31" y="47" fill="#666666">Qwen 3.5 4B + tools v1</text>
+<rect x="181.2" y="38" width="10" height="10" rx="2" fill="#257de0"/><text x="196.2" y="47" fill="#666666">Qwen 3.5 4B + tools v2</text>
+<rect x="346.4" y="38" width="10" height="10" rx="2" fill="#f4b48f"/><text x="361.4" y="47" fill="#666666">Haiku 5.5, SQL only</text>
+<rect x="491.79999999999995" y="38" width="10" height="10" rx="2" fill="#f47230"/><text x="506.79999999999995" y="47" fill="#666666">Haiku 5.5 + tools v2</text>
+<line x1="120.0" y1="58" x2="120.0" y2="614" stroke="#e6e6e6"/><text x="120.0" y="630" text-anchor="middle" fill="#666666">0%</text>
+<line x1="262.5" y1="58" x2="262.5" y2="614" stroke="#e6e6e6"/><text x="262.5" y="630" text-anchor="middle" fill="#666666">25%</text>
+<line x1="405.0" y1="58" x2="405.0" y2="614" stroke="#e6e6e6"/><text x="405.0" y="630" text-anchor="middle" fill="#666666">50%</text>
+<line x1="547.5" y1="58" x2="547.5" y2="614" stroke="#e6e6e6"/><text x="547.5" y="630" text-anchor="middle" fill="#666666">75%</text>
+<line x1="690.0" y1="58" x2="690.0" y2="614" stroke="#e6e6e6"/><text x="690.0" y="630" text-anchor="middle" fill="#666666">100%</text>
+<text x="110" y="92.0" text-anchor="end" fill="#191919" font-weight="600">All</text>
+<rect x="120" y="64" width="346.3" height="11" rx="2" fill="#9fc3ee"><title>Qwen 3.5 4B + tools v1, All: 61%</title></rect><text x="470.3" y="73" font-size="10" fill="#666666">61%</text>
+<rect x="120" y="77" width="445.9" height="11" rx="2" fill="#257de0"><title>Qwen 3.5 4B + tools v2, All: 78%</title></rect><text x="569.9" y="86" font-size="10" fill="#666666">78%</text>
+<rect x="120" y="90" width="549.7" height="11" rx="2" fill="#f4b48f"><title>Haiku 5.5, SQL only, All: 96%</title></rect><text x="673.7" y="99" font-size="10" fill="#666666">96%</text>
+<rect x="120" y="103" width="552.3" height="11" rx="2" fill="#f47230"><title>Haiku 5.5 + tools v2, All: 97%</title></rect><text x="676.3" y="112" font-size="10" fill="#666666">97%</text>
+<text x="110" y="160.0" text-anchor="end" fill="#191919" font-weight="400">lookup</text>
+<rect x="120" y="132" width="422.2" height="11" rx="2" fill="#9fc3ee"><title>Qwen 3.5 4B + tools v1, lookup: 74%</title></rect><text x="546.2" y="141" font-size="10" fill="#666666">74%</text>
+<rect x="120" y="145" width="497.6" height="11" rx="2" fill="#257de0"><title>Qwen 3.5 4B + tools v2, lookup: 87%</title></rect><text x="621.6" y="154" font-size="10" fill="#666666">87%</text>
+<rect x="120" y="158" width="570.0" height="11" rx="2" fill="#f4b48f"><title>Haiku 5.5, SQL only, lookup: 100%</title></rect><text x="694.0" y="167" font-size="10" fill="#666666">100%</text>
+<rect x="120" y="171" width="570.0" height="11" rx="2" fill="#f47230"><title>Haiku 5.5 + tools v2, lookup: 100%</title></rect><text x="694.0" y="180" font-size="10" fill="#666666">100%</text>
+<text x="110" y="228.0" text-anchor="end" fill="#191919" font-weight="400">period</text>
+<rect x="120" y="200" width="380.0" height="11" rx="2" fill="#9fc3ee"><title>Qwen 3.5 4B + tools v1, period: 67%</title></rect><text x="504.0" y="209" font-size="10" fill="#666666">67%</text>
+<rect x="120" y="213" width="466.4" height="11" rx="2" fill="#257de0"><title>Qwen 3.5 4B + tools v2, period: 82%</title></rect><text x="590.4" y="222" font-size="10" fill="#666666">82%</text>
+<rect x="120" y="226" width="552.7" height="11" rx="2" fill="#f4b48f"><title>Haiku 5.5, SQL only, period: 97%</title></rect><text x="676.7" y="235" font-size="10" fill="#666666">97%</text>
+<rect x="120" y="239" width="570.0" height="11" rx="2" fill="#f47230"><title>Haiku 5.5 + tools v2, period: 100%</title></rect><text x="694.0" y="248" font-size="10" fill="#666666">100%</text>
+<text x="110" y="296.0" text-anchor="end" fill="#191919" font-weight="400">compare</text>
+<rect x="120" y="268" width="261.2" height="11" rx="2" fill="#9fc3ee"><title>Qwen 3.5 4B + tools v1, compare: 46%</title></rect><text x="385.2" y="277" font-size="10" fill="#666666">46%</text>
+<rect x="120" y="281" width="526.2" height="11" rx="2" fill="#257de0"><title>Qwen 3.5 4B + tools v2, compare: 92%</title></rect><text x="650.2" y="290" font-size="10" fill="#666666">92%</text>
+<rect x="120" y="294" width="540.8" height="11" rx="2" fill="#f4b48f"><title>Haiku 5.5, SQL only, compare: 95%</title></rect><text x="664.8" y="303" font-size="10" fill="#666666">95%</text>
+<rect x="120" y="307" width="570.0" height="11" rx="2" fill="#f47230"><title>Haiku 5.5 + tools v2, compare: 100%</title></rect><text x="694.0" y="316" font-size="10" fill="#666666">100%</text>
+<text x="110" y="364.0" text-anchor="end" fill="#191919" font-weight="400">multi</text>
+<rect x="120" y="336" width="221.7" height="11" rx="2" fill="#9fc3ee"><title>Qwen 3.5 4B + tools v1, multi: 39%</title></rect><text x="345.7" y="345" font-size="10" fill="#666666">39%</text>
+<rect x="120" y="349" width="263.1" height="11" rx="2" fill="#257de0"><title>Qwen 3.5 4B + tools v2, multi: 46%</title></rect><text x="387.1" y="358" font-size="10" fill="#666666">46%</text>
+<rect x="120" y="362" width="540.8" height="11" rx="2" fill="#f4b48f"><title>Haiku 5.5, SQL only, multi: 95%</title></rect><text x="664.8" y="371" font-size="10" fill="#666666">95%</text>
+<rect x="120" y="375" width="526.2" height="11" rx="2" fill="#f47230"><title>Haiku 5.5 + tools v2, multi: 92%</title></rect><text x="650.2" y="384" font-size="10" fill="#666666">92%</text>
+<text x="110" y="432.0" text-anchor="end" fill="#191919" font-weight="400">ambiguous</text>
+<rect x="120" y="404" width="380.0" height="11" rx="2" fill="#9fc3ee"><title>Qwen 3.5 4B + tools v1, ambiguous: 67%</title></rect><text x="504.0" y="413" font-size="10" fill="#666666">67%</text>
+<rect x="120" y="417" width="407.1" height="11" rx="2" fill="#257de0"><title>Qwen 3.5 4B + tools v2, ambiguous: 71%</title></rect><text x="531.1" y="426" font-size="10" fill="#666666">71%</text>
+<rect x="120" y="430" width="570.0" height="11" rx="2" fill="#f4b48f"><title>Haiku 5.5, SQL only, ambiguous: 100%</title></rect><text x="694.0" y="439" font-size="10" fill="#666666">100%</text>
+<rect x="120" y="443" width="542.9" height="11" rx="2" fill="#f47230"><title>Haiku 5.5 + tools v2, ambiguous: 95%</title></rect><text x="666.9" y="452" font-size="10" fill="#666666">95%</text>
+<text x="110" y="500.0" text-anchor="end" fill="#191919" font-weight="400">amendment</text>
+<rect x="120" y="472" width="380.0" height="11" rx="2" fill="#9fc3ee"><title>Qwen 3.5 4B + tools v1, amendment: 67%</title></rect><text x="504.0" y="481" font-size="10" fill="#666666">67%</text>
+<rect x="120" y="485" width="380.0" height="11" rx="2" fill="#257de0"><title>Qwen 3.5 4B + tools v2, amendment: 67%</title></rect><text x="504.0" y="494" font-size="10" fill="#666666">67%</text>
+<rect x="120" y="498" width="427.5" height="11" rx="2" fill="#f4b48f"><title>Haiku 5.5, SQL only, amendment: 75%</title></rect><text x="551.5" y="507" font-size="10" fill="#666666">75%</text>
+<rect x="120" y="511" width="427.5" height="11" rx="2" fill="#f47230"><title>Haiku 5.5 + tools v2, amendment: 75%</title></rect><text x="551.5" y="520" font-size="10" fill="#666666">75%</text>
+<text x="110" y="568.0" text-anchor="end" fill="#191919" font-weight="400">unanswerable</text>
+<rect x="120" y="540" width="380.0" height="11" rx="2" fill="#9fc3ee"><title>Qwen 3.5 4B + tools v1, unanswerable: 67%</title></rect><text x="504.0" y="549" font-size="10" fill="#666666">67%</text>
+<rect x="120" y="553" width="538.3" height="11" rx="2" fill="#257de0"><title>Qwen 3.5 4B + tools v2, unanswerable: 94%</title></rect><text x="662.3" y="562" font-size="10" fill="#666666">94%</text>
+<rect x="120" y="566" width="570.0" height="11" rx="2" fill="#f4b48f"><title>Haiku 5.5, SQL only, unanswerable: 100%</title></rect><text x="694.0" y="575" font-size="10" fill="#666666">100%</text>
+<rect x="120" y="579" width="570.0" height="11" rx="2" fill="#f47230"><title>Haiku 5.5 + tools v2, unanswerable: 100%</title></rect><text x="694.0" y="588" font-size="10" fill="#666666">100%</text>
+</svg>
